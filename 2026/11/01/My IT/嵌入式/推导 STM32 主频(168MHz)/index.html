@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>推导 STM32 主频(168MHz) | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="引言在 STM32 标准库的 system_stm32f4xx.c 文件中，SetSysClock() 函数包含了系统时钟初始化的核心代码。其中，关于 PLL（锁相环）配置的代码存在大量的位运算与宏定义： 这段代码涉及多个“魔法数字”（位移操作如 6、16、24）。本文将结合 STM32 参考手册的…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="推导 STM32 主频(168MHz)">
+<meta property="og:url" content="https://cpw240.github.io/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="引言在 STM32 标准库的 system_stm32f4xx.c 文件中，SetSysClock() 函数包含了系统时钟初始化的核心代码。其中，关于 PLL（锁相环）配置的代码存在大量的位运算与宏定义： 这段代码涉及多个“魔法数字”（位移操作如 6、16、24）。本文将结合 STM32 参考手册的…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/230cdf2533bf4421a49bed3a78089b04.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/a9669b1218af4a8e9271d9d81f3c4c5b.png">
+<meta property="article:published_time" content="2026-10-31T16:22:29.000Z">
+<meta property="article:modified_time" content="2027-01-01T01:58:52.262Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="嵌入式">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/direct/230cdf2533bf4421a49bed3a78089b04.png">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/嵌入式/推导 STM32 主频(168MHz)" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/" class="article-date">
+  <time class="dt-published" datetime="2026-10-31T16:22:29.000Z" itemprop="datePublished">2026-11-01</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      推导 STM32 主频(168MHz)
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>在 STM32 标准库的 <code>system_stm32f4xx.c</code> 文件中，<code>SetSysClock()</code> 函数包含了系统时钟初始化的核心代码。其中，关于 PLL（锁相环）配置的代码存在大量的位运算与宏定义：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RCC-&gt;PLLCFGR = PLL_M | (PLL_N &lt;&lt; <span class="number">6</span>) | (((PLL_P &gt;&gt; <span class="number">1</span>) <span class="number">-1</span>) &lt;&lt; <span class="number">16</span>) | (RCC_PLLCFGR_PLLSRC_HSE) | (PLL_Q &lt;&lt; <span class="number">24</span>);</span><br></pre></td></tr></table></figure>
+
+<p>这段代码涉及多个“魔法数字”（位移操作如 <code>6</code>、<code>16</code>、<code>24</code>）。本文将结合 STM32 参考手册的硬件寄存器定义，从纯理论角度，客观推导系统主频（SYSCLK）为 168MHz 的计算过程，并解析该行代码背后的底层逻辑。</p>
+<hr>
+<h2 id="一、-主频计算公式与参数代入"><a href="#一、-主频计算公式与参数代入" class="headerlink" title="一、 主频计算公式与参数代入"></a>一、 主频计算公式与参数代入</h2><p>STM32 的主频由 PLL（锁相环）对输入时钟（通常为外部晶振 HSE）进行分频、倍频、再分频产生。<br>根据芯片手册，PLL 的计算公式如下：</p>
+<ol>
+<li><strong>VCO 输入时钟</strong> &#x3D; HSE（外部晶振频率） &#x2F; <code>PLL_M</code></li>
+<li><strong>VCO 输出时钟</strong> &#x3D; VCO 输入时钟 × <code>PLL_N</code></li>
+<li><strong>系统时钟 (SYSCLK)</strong> &#x3D; VCO 输出时钟 &#x2F; <code>PLL_P</code></li>
+</ol>
+<p><img src="https://i-blog.csdnimg.cn/direct/230cdf2533bf4421a49bed3a78089b04.png" alt="在这里插入图片描述"></p>
+<p>基于上述配置参数，计算过程如下：</p>
+<ol>
+<li><strong>VCO 输入时钟</strong> &#x3D; 25MHz &#x2F; 25 &#x3D; <strong>1MHz</strong><br><em>(注：硬件规范要求 PLL 输入频率在 1~2MHz 之间)</em></li>
+<li><strong>VCO 输出时钟</strong> &#x3D; 1MHz × 336 &#x3D; <strong>336MHz</strong><br><em>(此为 PLL 内部中间频率)</em></li>
+<li><strong>SYSCLK (系统时钟)</strong> &#x3D; 336MHz &#x2F; 2 &#x3D; <strong>168MHz</strong></li>
+</ol>
+<p>通过调整上述宏定义参数，即可将系统时钟源配置为 168MHz。</p>
+<hr>
+<h2 id="二、-寄存器位定义与代码位移操作解析"><a href="#二、-寄存器位定义与代码位移操作解析" class="headerlink" title="二、 寄存器位定义与代码位移操作解析"></a>二、 寄存器位定义与代码位移操作解析</h2><p>在 <code>SetSysClock()</code> 代码中：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">RCC-&gt;PLLCFGR = PLL_M | (PLL_N &lt;&lt; <span class="number">6</span>) | (((PLL_P &gt;&gt; <span class="number">1</span>) <span class="number">-1</span>) &lt;&lt; <span class="number">16</span>) |</span><br><span class="line">               (RCC_PLLCFGR_PLLSRC_HSE) | (PLL_Q &lt;&lt; <span class="number">24</span>);</span><br></pre></td></tr></table></figure>
+<p>这段代码的实质是按位或（<code>|</code>）拼装操作。其依据是 <strong>《STM32 参考手册》</strong> 中 <code>RCC_PLLCFGR</code> 寄存器的物理位定义。</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/a9669b1218af4a8e9271d9d81f3c4c5b.png" alt="在这里插入图片描述"><br>对照寄存器位定义图，各参数对应的硬件协议如下：</p>
+<ul>
+<li><strong><code>PLL_M |</code></strong>：<code>PLLM</code> 字段位于 Bit 5 ~ Bit 0（最低位），无需移位，直接写入。</li>
+<li><strong><code>(PLL_N &lt;&lt; 6)</code></strong>：<code>PLLN</code> 字段位于 Bit 14 ~ Bit 6，因此数值需左移 6 位对齐。</li>
+<li><strong><code>(((PLL_P &gt;&gt; 1) - 1) &lt;&lt; 16)</code></strong>：<code>PLLP</code> 字段位于 Bit 17 ~ Bit 16。根据手册规定，写入 <code>00</code> 代表 PLL_P&#x3D;2。代码通过 <code>&gt;&gt;1 -1</code> 的算法（2&gt;&gt;1 &#x3D; 1; 1-1 &#x3D; 0），计算出二进制 <code>00</code>，并左移 16 位。</li>
+<li><strong><code>(RCC_PLLCFGR_PLLSRC_HSE)</code></strong>：<code>PLLSRC</code> 字段位于 Bit 22，置 1 代表选择 HSE（外部晶振）作为输入源。</li>
+<li><strong><code>(PLL_Q &lt;&lt; 24)</code></strong>：<code>PLLQ</code> 字段位于 Bit 27 ~ Bit 24，用于 USB 等外设时钟（计算公式为 336MHz &#x2F; 7 &#x3D; 48MHz），需左移 24 位。</li>
+</ul>
+<p>通过按位或操作，上述各个字段被准确填入指定的位区间，最终生成 32 位数据写入硬件寄存器。</p>
+<hr>
+<h2 id="三、-相关宏定义的位置与配置"><a href="#三、-相关宏定义的位置与配置" class="headerlink" title="三、 相关宏定义的位置与配置"></a>三、 相关宏定义的位置与配置</h2><p>时钟参数的宏定义通常位于 <code>system_stm32f4xx.c</code> 文件中。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="comment">/************************* PLL Parameters *************************************/</span></span><br><span class="line"><span class="comment">/* PLL_VCO = (HSE_VALUE or HSI_VALUE / PLL_M) * PLL_N */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_M      <span class="number">25</span></span></span><br><span class="line"><span class="comment">/* USB OTG FS, SDIO and RNG Clock =  PLL_VCO / PLLQ */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_Q      <span class="number">7</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">if</span> defined (STM32F40_41xxx)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_N      <span class="number">336</span></span></span><br><span class="line"><span class="comment">/* SYSCLK = PLL_VCO / PLL_P */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_P      <span class="number">2</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span> <span class="comment">/* STM32F40_41xxx */</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">if</span> defined (STM32F427_437xx) || defined (STM32F429_439xx)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_N      <span class="number">360</span></span></span><br><span class="line"><span class="comment">/* SYSCLK = PLL_VCO / PLL_P */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_P      <span class="number">2</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span> <span class="comment">/* STM32F427_437x || STM32F429_439xx */</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">if</span> defined (STM32F401xx)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_N      <span class="number">336</span></span></span><br><span class="line"><span class="comment">/* SYSCLK = PLL_VCO / PLL_P */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLL_P      <span class="number">4</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">endif</span> <span class="comment">/* STM32F401xx */</span></span></span><br><span class="line"></span><br><span class="line"><span class="comment">/******************************************************************************/</span></span><br></pre></td></tr></table></figure>
+
+<p>同时，需确保外部晶振频率宏 <code>HSE_VALUE</code> 与实际硬件匹配：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> RTE_HSE                         <span class="number">25000000</span></span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、-总线分频与-Flash-等待周期"><a href="#四、-总线分频与-Flash-等待周期" class="headerlink" title="四、 总线分频与 Flash 等待周期"></a>四、 总线分频与 Flash 等待周期</h2><p>在主频确定为 168MHz 后，还需配置总线分频参数，以满足外设的最高频率限制：</p>
+<ul>
+<li><strong>AHB Prescaler &#x3D; 1</strong>：AHB 总线时钟（HCLK）不分频，为 <strong>168MHz</strong>。</li>
+<li><strong>APB1 Prescaler &#x3D; 4</strong>：APB1 总线时钟（PCLK1）最高限制为 42MHz，故 4 分频。</li>
+<li><strong>APB2 Prescaler &#x3D; 2</strong>：APB2 总线时钟（PCLK2）最高限制为 84MHz，故 2 分频。</li>
+<li><strong>Flash Latency(WS) &#x3D; 5</strong>：主频 168MHz 下，Flash 读取速度受限，需插入 5 个等待周期。</li>
+</ul>
+<p>对应源码配置如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">RCC-&gt;CFGR |= RCC_CFGR_HPRE_DIV1;</span><br><span class="line">RCC-&gt;CFGR |= RCC_CFGR_PPRE2_DIV2;</span><br><span class="line">RCC-&gt;CFGR |= RCC_CFGR_PPRE1_DIV4;</span><br></pre></td></tr></table></figure>
+
+<p>Flash 配置源码：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">FLASH-&gt;ACR = FLASH_ACR_PRFTEN | FLASH_ACR_ICEN |FLASH_ACR_DCEN |FLASH_ACR_LATENCY_5WS;</span><br></pre></td></tr></table></figure>
+
+<hr>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/" data-id="cuidvUW8KITPs6wLEZsjC3yVM" data-title="推导 STM32 主频(168MHz)" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2027/01/01/My%20IT/default/hello-world/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          Hello World
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">C++ STL 关联容器：map / set / multi / unordered</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

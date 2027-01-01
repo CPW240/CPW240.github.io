@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【C 语言】：结构体、枚举体、共用体 | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一、结构体（struct）：组合不同 类 型数据结构体是将不同类型的数据组合成一个有机整体的自定义类型，适用于描述复杂对象（如学生、商品、坐标等），每个成员变量拥有独立的内存空间。 1. 结构体类型的声明核心是指定“数据组合规则”，语法格式如下： （1）普通结构体声明以“学生”为例，声明包含姓名、性…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【C 语言】：结构体、枚举体、共用体">
+<meta property="og:url" content="https://cpw240.github.io/2026/01/17/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E7%BB%93%E6%9E%84%E4%BD%93%E3%80%81%E6%9E%9A%E4%B8%BE%E4%BD%93%E3%80%81%E5%85%B1%E7%94%A8%E4%BD%93/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="一、结构体（struct）：组合不同 类 型数据结构体是将不同类型的数据组合成一个有机整体的自定义类型，适用于描述复杂对象（如学生、商品、坐标等），每个成员变量拥有独立的内存空间。 1. 结构体类型的声明核心是指定“数据组合规则”，语法格式如下： （1）普通结构体声明以“学生”为例，声明包含姓名、性…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-01-17T05:53:16.000Z">
+<meta property="article:modified_time" content="2027-01-01T01:58:52.271Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="C">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/C/【C 语言】结构体、枚举体、共用体" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/01/17/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E7%BB%93%E6%9E%84%E4%BD%93%E3%80%81%E6%9E%9A%E4%B8%BE%E4%BD%93%E3%80%81%E5%85%B1%E7%94%A8%E4%BD%93/" class="article-date">
+  <time class="dt-published" datetime="2026-01-17T05:53:16.000Z" itemprop="datePublished">2026-01-17</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/C/">C</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【C 语言】：结构体、枚举体、共用体
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="一、结构体（struct）：组合不同-类-型数据"><a href="#一、结构体（struct）：组合不同-类-型数据" class="headerlink" title="一、结构体（struct）：组合不同 类 型数据"></a>一、结构体（struct）：组合不同 类 型数据</h2><p>结构体是将<strong>不同类型的数据</strong>组合成一个有机整体的自定义类型，适用于描述复杂对象（如学生、商品、坐标等），每个成员变量拥有独立的内存空间。</p>
+<h3 id="1-结构体类型的声明"><a href="#1-结构体类型的声明" class="headerlink" title="1. 结构体类型的声明"></a>1. 结构体类型的声明</h3><p>核心是指定“数据组合规则”，语法格式如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">tag</span> &#123;</span></span><br><span class="line">    member_list;  <span class="comment">// 成员变量列表（可包含不同数据类型）</span></span><br><span class="line">&#125; variable_list;  <span class="comment">// 声明类型时可直接定义变量（可选）</span></span><br></pre></td></tr></table></figure>
+<h4 id="（1）普通结构体声明"><a href="#（1）普通结构体声明" class="headerlink" title="（1）普通结构体声明"></a>（1）普通结构体声明</h4><p>以“学生”为例，声明包含姓名、性别、年龄、学号的结构体类型：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> name[<span class="number">20</span>];  <span class="comment">// 姓名（字符数组）</span></span><br><span class="line">    <span class="type">char</span> sex[<span class="number">10</span>];   <span class="comment">// 性别（字符数组）</span></span><br><span class="line">    <span class="type">int</span> age;        <span class="comment">// 年龄（整型）</span></span><br><span class="line">    <span class="type">char</span> id[<span class="number">20</span>];    <span class="comment">// 学号（字符数组）</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>struct</code>：关键字，标识结构体类型</li>
+<li><code>student</code>：结构体标签（tag），用于后续引用该类型</li>
+<li><code>member_list</code>：成员变量列表，各成员可不同类型</li>
+<li>声明后需通过<code>struct student 变量名</code>定义变量</li>
+</ul>
+<h4 id="（2）声明时直接定义变量"><a href="#（2）声明时直接定义变量" class="headerlink" title="（2）声明时直接定义变量"></a>（2）声明时直接定义变量</h4><p>可在声明结构体类型的同时定义变量，适用于该类型仅需少量变量的场景：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> name[<span class="number">20</span>];</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line">&#125; stu1, stu2;  <span class="comment">// stu1、stu2 是 struct student 类型变量</span></span><br></pre></td></tr></table></figure>
+<h4 id="（3）匿名结构体"><a href="#（3）匿名结构体" class="headerlink" title="（3）匿名结构体"></a>（3）匿名结构体</h4><p>省略标签的结构体称为匿名结构体，<strong>未重命名时仅能使用一次</strong>（声明时必须定义变量）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 匿名结构体，仅能通过 x、a[20]、p 使用</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> a;</span><br><span class="line">    <span class="type">char</span> b;</span><br><span class="line">    <span class="type">float</span> c;</span><br><span class="line">&#125; x, a[<span class="number">20</span>], *p;</span><br></pre></td></tr></table></figure>
+<h4 id="（4）结构体重命名（typedef）"><a href="#（4）结构体重命名（typedef）" class="headerlink" title="（4）结构体重命名（typedef）"></a>（4）结构体重命名（typedef）</h4><p>通过<code>typedef</code>可将结构体类型简化为自定义名称，避免重复书写<code>struct</code>关键字：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 重命名后，student 等价于 struct student</span></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> <span class="title">student</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> name[<span class="number">20</span>];</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line">&#125; student;</span><br><span class="line"><span class="comment">// 直接使用简化名称定义变量</span></span><br><span class="line">student stu = &#123;<span class="string">&quot;张三&quot;</span>, <span class="number">18</span>&#125;;</span><br></pre></td></tr></table></figure>
+<h3 id="2-结构体变量的定义和初始化"><a href="#2-结构体变量的定义和初始化" class="headerlink" title="2. 结构体变量的定义和初始化"></a>2. 结构体变量的定义和初始化</h3><h4 id="（1）变量定义"><a href="#（1）变量定义" class="headerlink" title="（1）变量定义"></a>（1）变量定义</h4><ul>
+<li><p>方式1：声明类型后单独定义（推荐，结构清晰）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> <span class="title">stu2</span>;</span>  <span class="comment">// 直接定义结构体变量</span></span><br></pre></td></tr></table></figure></li>
+<li><p>方式2：声明类型时同步定义（如前文的 stu1、stu2）</p>
+</li>
+</ul>
+<h4 id="（2）变量初始化"><a href="#（2）变量初始化" class="headerlink" title="（2）变量初始化"></a>（2）变量初始化</h4><ul>
+<li><p>顺序初始化：按成员变量列表顺序赋值，未赋值成员默认初始化为0</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> <span class="title">stu3</span> =</span> &#123;<span class="string">&quot;张三&quot;</span>, <span class="number">18</span>&#125;;  <span class="comment">// name=&quot;张三&quot;，age=18</span></span><br></pre></td></tr></table></figure></li>
+<li><p>指定成员初始化：通过<code>.成员名</code>指定赋值，顺序可任意</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 无需按成员顺序，未指定的成员默认初始化为0</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> <span class="title">stu4</span> =</span> &#123;.age = <span class="number">20</span>, .name = <span class="string">&quot;李四&quot;</span>&#125;;</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h4 id="（3）嵌套结构体的定义与初始化"><a href="#（3）嵌套结构体的定义与初始化" class="headerlink" title="（3）嵌套结构体的定义与初始化"></a>（3）嵌套结构体的定义与初始化</h4><p>结构体成员可包含另一个结构体（嵌套结构体），初始化时需逐层匹配：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 定义成绩结构体</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">score</span> &#123;</span></span><br><span class="line">    <span class="type">double</span> chinese;  <span class="comment">// 语文成绩</span></span><br><span class="line">    <span class="type">double</span> math;     <span class="comment">// 数学成绩</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 学生结构体嵌套成绩结构体</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> name[<span class="number">20</span>];</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">score</span> <span class="title">sco</span>;</span>  <span class="comment">// 嵌套 struct score 类型成员</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 嵌套初始化：内层用 &#123;&#125; 包裹</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> <span class="title">stu1</span> =</span> &#123;<span class="string">&quot;张三&quot;</span>, <span class="number">18</span>, &#123;<span class="number">90.0</span>, <span class="number">80.0</span>&#125;&#125;;</span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">student</span> <span class="title">stu2</span> =</span> &#123;<span class="string">&quot;李四&quot;</span>, <span class="number">20</span>, &#123;<span class="number">50.0</span>, <span class="number">60.0</span>&#125;&#125;;</span><br></pre></td></tr></table></figure>
+<h4 id="（4）结构体自引用"><a href="#（4）结构体自引用" class="headerlink" title="（4）结构体自引用"></a>（4）结构体自引用</h4><p>结构体可包含指向自身类型的指针（用于实现链表、树等数据结构），但<strong>不能直接包含自身类型的成员</strong>（会导致无限递归）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 错误：直接包含自身类型成员，编译时无法计算结构体大小</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Node</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">Node</span> <span class="title">node</span>;</span>  <span class="comment">// 无限递归，非法</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 正确：包含自身类型指针，指针大小固定（与平台无关）</span></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> <span class="title">Node</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> n;             <span class="comment">// 数据域</span></span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">Node</span>* <span class="title">next</span>;</span> <span class="comment">// 指针域，指向同类型节点</span></span><br><span class="line">&#125; Node;</span><br></pre></td></tr></table></figure>
+<h3 id="3-结构体成员的访问"><a href="#3-结构体成员的访问" class="headerlink" title="3. 结构体成员的访问"></a>3. 结构体成员的访问</h3><h4 id="（1）直接访问（点操作符-）"><a href="#（1）直接访问（点操作符-）" class="headerlink" title="（1）直接访问（点操作符 .）"></a>（1）直接访问（点操作符 .）</h4><p>通过<strong>结构体变量</strong>访问成员，语法：<code>变量名.成员名</code></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Point</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> x;</span><br><span class="line">    <span class="type">int</span> y;</span><br><span class="line">&#125; p = &#123;<span class="number">1</span>, <span class="number">2</span>&#125;;  <span class="comment">// 初始化 x=1，y=2</span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 直接访问成员 x 和 y</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;x = %d, y = %d\n&quot;</span>, p.x, p.y);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>输出结果：<code>x = 1, y = 2</code></p>
+<h4 id="（2）间接访问（箭头操作符-）"><a href="#（2）间接访问（箭头操作符-）" class="headerlink" title="（2）间接访问（箭头操作符 -&gt;）"></a>（2）间接访问（箭头操作符 -&gt;）</h4><p>通过<strong>结构体指针</strong>访问成员，语法：<code>指针名-&gt;成员名</code></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Point</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> x;</span><br><span class="line">    <span class="type">int</span> y;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">Point</span> <span class="title">p</span> =</span> &#123;<span class="number">1</span>, <span class="number">2</span>&#125;;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">Point</span>* <span class="title">ptr</span> =</span> &amp;p;  <span class="comment">// ptr 指向 p 的地址</span></span><br><span class="line">    <span class="comment">// 指针访问成员：ptr-&gt;x 等价于 (*ptr).x</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;x = %d, y = %d\n&quot;</span>, ptr-&gt;x, ptr-&gt;y);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>输出结果：<code>x = 1, y = 2</code></p>
+<h3 id="4-结构体大小计算：内存对齐"><a href="#4-结构体大小计算：内存对齐" class="headerlink" title="4. 结构体大小计算：内存对齐"></a>4. 结构体大小计算：内存对齐</h3><p>结构体的大小并非成员变量大小之和，而是受“内存对齐”规则影响。内存对齐是为了适配硬件平台和提升访问效率，是结构体知识的核心难点。</p>
+<h4 id="（1）内存对齐规则"><a href="#（1）内存对齐规则" class="headerlink" title="（1）内存对齐规则"></a>（1）内存对齐规则</h4><ol>
+<li>第一个成员对齐到结构体起始地址（偏移量为0）；</li>
+<li>其他成员对齐到“对齐数”的整数倍地址处；<ul>
+<li>对齐数 &#x3D; 编译器默认对齐数 与 成员变量大小 的较小值（VS默认8，GCC默认4）；</li>
+</ul>
+</li>
+<li>结构体总大小为所有成员“最大对齐数”的整数倍；</li>
+<li>嵌套结构体：嵌套的结构体成员需对齐到其自身内部最大对齐数的整数倍，总大小为包含嵌套结构体在内的所有最大对齐数的整数倍。</li>
+</ol>
+<h4 id="（2）示例计算"><a href="#（2）示例计算" class="headerlink" title="（2）示例计算"></a>（2）示例计算</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 结构体 S1</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S1</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> c1;  <span class="comment">// 大小1，对齐数1（VS默认8，1&lt;8）</span></span><br><span class="line">    <span class="type">int</span> i;    <span class="comment">// 大小4，对齐数4</span></span><br><span class="line">    <span class="type">char</span> c2;  <span class="comment">// 大小1，对齐数1</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 结构体 S2</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S2</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> c1;  <span class="comment">// 大小1，对齐数1</span></span><br><span class="line">    <span class="type">char</span> c2;  <span class="comment">// 大小1，对齐数1</span></span><br><span class="line">    <span class="type">int</span> i;    <span class="comment">// 大小4，对齐数4</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;S1大小：%d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> S1));  <span class="comment">// 输出：12</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;S2大小：%d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> S2));  <span class="comment">// 输出：8</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>S1计算过程：<ul>
+<li>c1：偏移0（占1字节，0-0）；</li>
+<li>i：需对齐到4的整数倍（偏移4，占4字节，4-7）；</li>
+<li>c2：偏移8（占1字节，8-8）；</li>
+<li>最大对齐数4，总大小需为4的整数倍（8+1&#x3D;9→向上取整12）。</li>
+</ul>
+</li>
+<li>S2计算过程：<ul>
+<li>c1（0-0）、c2（1-1）连续存储；</li>
+<li>i：对齐到4的整数倍（偏移4，4-7）；</li>
+<li>总大小8（4的整数倍）。</li>
+</ul>
+</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S3</span> &#123;</span></span><br><span class="line">    <span class="type">double</span> d;  <span class="comment">// 大小8，对齐数8（VS默认8）</span></span><br><span class="line">    <span class="type">char</span> c;    <span class="comment">// 大小1，对齐数1</span></span><br><span class="line">    <span class="type">int</span> i;     <span class="comment">// 大小4，对齐数4</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S4</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> c1;  <span class="comment">// 大小1，对齐数1</span></span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">S3</span> <span class="title">s3</span>;</span>  <span class="comment">// 嵌套结构体，自身最大对齐数8</span></span><br><span class="line">    <span class="type">double</span> d;  <span class="comment">// 大小8，对齐数8</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;S3大小：%d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> S3));  <span class="comment">// 输出：16</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;S4大小：%d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> S4));  <span class="comment">// 输出：32</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>S3计算：d（0-7）、c（8-8）、i（12-15），总大小16（8的整数倍）；</li>
+<li>S4计算：c1（0-0）、s3（对齐到8，8-23）、d（24-31），总大小32（8的整数倍）。</li>
+</ul>
+<h4 id="（3）内存对齐的原因"><a href="#（3）内存对齐的原因" class="headerlink" title="（3）内存对齐的原因"></a>（3）内存对齐的原因</h4><ol>
+<li>平台兼容性：部分硬件平台仅能访问特定地址（如4的整数倍）的数据，否则抛出异常；</li>
+<li>性能优化：对齐的内存仅需1次访问，未对齐的内存可能需要2次（如double跨8字节块存储）；</li>
+<li>本质：“空间换时间”的设计，通过牺牲少量内存提升访问效率。</li>
+</ol>
+<h4 id="（4）优化内存使用"><a href="#（4）优化内存使用" class="headerlink" title="（4）优化内存使用"></a>（4）优化内存使用</h4><p>定义结构体时，<strong>将小内存成员集中放置</strong>，可减少内存浪费（如S2比S1更优）。</p>
+<h3 id="5-修改默认对齐数"><a href="#5-修改默认对齐数" class="headerlink" title="5. 修改默认对齐数"></a>5. 修改默认对齐数</h3><p>默认对齐数可通过<code>#pragma pack(n)</code>修改（n为对齐数，需为2的幂，如1、2、4、8），语法：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> pack(1)  <span class="comment">// 设置默认对齐数为1（取消对齐）</span></span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> c1;</span><br><span class="line">    <span class="type">int</span> i;</span><br><span class="line">    <span class="type">char</span> c2;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="meta">#<span class="keyword">pragma</span> pack()  <span class="comment">// 取消自定义对齐数，还原默认</span></span></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 大小 = 1+4+1=6（无对齐）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;sizeof(S) = %d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">struct</span> S));</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>输出结果：<code>6</code><br>⚠️ 注意：修改对齐数需谨慎，若n大于成员大小，可能增加内存浪费；若n过小，可能影响性能或兼容性。</p>
+<h3 id="6-结构体传参"><a href="#6-结构体传参" class="headerlink" title="6. 结构体传参"></a>6. 结构体传参</h3><p>结构体传参有两种方式：传值和传地址，推荐<strong>传地址</strong>（指针）。</p>
+<h4 id="（1）传值方式（不推荐）"><a href="#（1）传值方式（不推荐）" class="headerlink" title="（1）传值方式（不推荐）"></a>（1）传值方式（不推荐）</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">S</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> data[<span class="number">1000</span>];</span><br><span class="line">    <span class="type">int</span> num;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 传值：参数是结构体副本，栈空间开销大</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">print1</span><span class="params">(<span class="keyword">struct</span> S s)</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>, s.num);</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">S</span> <span class="title">s1</span> =</span> &#123;&#123;<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">4</span>&#125;, <span class="number">1000</span>&#125;;</span><br><span class="line">    print1(s1);  <span class="comment">// 传递结构体副本</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>缺点：结构体过大时，参数压栈的系统开销大，导致性能下降。</p>
+<h4 id="（2）传址方式（推荐）"><a href="#（2）传址方式（推荐）" class="headerlink" title="（2）传址方式（推荐）"></a>（2）传址方式（推荐）</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 传地址：参数是指针（4/8字节），开销小</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">print2</span><span class="params">(<span class="keyword">struct</span> S* p)</span> &#123;</span><br><span class="line">    <span class="comment">// 指针访问成员</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>, p-&gt;num);</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">S</span> <span class="title">s1</span> =</span> &#123;&#123;<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">4</span>&#125;, <span class="number">1000</span>&#125;;</span><br><span class="line">    print2(&amp;s1);  <span class="comment">// 传递结构体地址</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>优点：仅传递指针（固定大小），空间和时间开销小，效率高。</p>
+<h3 id="7-结构体数组"><a href="#7-结构体数组" class="headerlink" title="7. 结构体数组"></a>7. 结构体数组</h3><p>结构体数组是“结构体变量的集合”，适用于存储多个同类型复杂对象（如多个学生信息）。</p>
+<h4 id="（1）定义与初始化"><a href="#（1）定义与初始化" class="headerlink" title="（1）定义与初始化"></a>（1）定义与初始化</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="comment">// 定义学生结构体</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">Student</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> id;         <span class="comment">// 学号</span></span><br><span class="line">    <span class="type">char</span> name[<span class="number">10</span>];  <span class="comment">// 姓名</span></span><br><span class="line">    <span class="type">float</span> score;    <span class="comment">// 成绩</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 定义并初始化结构体数组（3个学生）</span></span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">Student</span> <span class="title">students</span>[3] =</span> &#123;</span><br><span class="line">        &#123;<span class="number">101</span>, <span class="string">&quot;张三&quot;</span>, <span class="number">85.5</span>&#125;,</span><br><span class="line">        &#123;<span class="number">102</span>, <span class="string">&quot;李四&quot;</span>, <span class="number">92.0</span>&#125;,</span><br><span class="line">        &#123;<span class="number">103</span>, <span class="string">&quot;王五&quot;</span>, <span class="number">78.5</span>&#125;</span><br><span class="line">    &#125;;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="（2）访问与修改"><a href="#（2）访问与修改" class="headerlink" title="（2）访问与修改"></a>（2）访问与修改</h4><p>通过“数组下标 + 成员访问符”操作元素：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 访问第一个学生信息</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;第一个学生：%s，成绩：%.1f\n&quot;</span>, students[<span class="number">0</span>].name, students[<span class="number">0</span>].score);</span><br><span class="line"><span class="comment">// 修改李四的成绩</span></span><br><span class="line">students[<span class="number">1</span>].score = <span class="number">95.0</span>;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;修改后李四成绩：%.1f\n&quot;</span>, students[<span class="number">1</span>].score);</span><br></pre></td></tr></table></figure>
+<h4 id="（3）遍历与统计"><a href="#（3）遍历与统计" class="headerlink" title="（3）遍历与统计"></a>（3）遍历与统计</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 遍历所有学生</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;\n所有学生信息：\n&quot;</span>);</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++) &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;学号：%d 姓名：%s 成绩：%.1f\n&quot;</span>,</span><br><span class="line">           students[i].id,</span><br><span class="line">           students[i].name,</span><br><span class="line">           students[i].score);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 计算平均成绩</span></span><br><span class="line"><span class="type">float</span> sum = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">3</span>; i++) &#123;</span><br><span class="line">    sum += students[i].score;</span><br><span class="line">&#125;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;\n平均成绩：%.2f\n&quot;</span>, sum / <span class="number">3</span>);</span><br></pre></td></tr></table></figure>
+<h2 id="二、枚举体（enum）：限定取值范围"><a href="#二、枚举体（enum）：限定取值范围" class="headerlink" title="二、枚举体（enum）：限定取值范围"></a>二、枚举体（enum）：限定取值范围</h2><p>枚举体是一种<strong>将离散常量命名化</strong>的自定义类型，用于限定变量的取值范围（仅能取枚举列表中的值），提高代码可读性和规范性。</p>
+<h3 id="1-枚举体的声明与定义"><a href="#1-枚举体的声明与定义" class="headerlink" title="1. 枚举体的声明与定义"></a>1. 枚举体的声明与定义</h3><p>语法格式：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">tag</span> &#123;</span></span><br><span class="line">    enum_const1,  <span class="comment">// 枚举常量1（默认值0）</span></span><br><span class="line">    enum_const2,  <span class="comment">// 枚举常量2（默认值1，依次递增）</span></span><br><span class="line">    ...</span><br><span class="line">&#125; variable_list;  <span class="comment">// 可选：声明时定义变量</span></span><br></pre></td></tr></table></figure>
+<h4 id="（1）普通枚举声明"><a href="#（1）普通枚举声明" class="headerlink" title="（1）普通枚举声明"></a>（1）普通枚举声明</h4><p>以“星期”为例，声明枚举体：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 枚举星期，取值仅能是列表中的值</span></span><br><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">Weekday</span> &#123;</span></span><br><span class="line">    Monday,    <span class="comment">// 0</span></span><br><span class="line">    Tuesday,   <span class="comment">// 1</span></span><br><span class="line">    Wednesday, <span class="comment">// 2</span></span><br><span class="line">    Thursday,  <span class="comment">// 3</span></span><br><span class="line">    Friday,    <span class="comment">// 4</span></span><br><span class="line">    Saturday,  <span class="comment">// 5</span></span><br><span class="line">    Sunday     <span class="comment">// 6</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>enum</code>：关键字，标识枚举体类型</li>
+<li><code>Weekday</code>：枚举标签（tag），用于后续引用</li>
+<li>枚举常量默认从0开始递增，也可手动指定值</li>
+</ul>
+<h4 id="（2）指定枚举常量值"><a href="#（2）指定枚举常量值" class="headerlink" title="（2）指定枚举常量值"></a>（2）指定枚举常量值</h4><p>可自定义枚举常量的初始值，未指定的后续常量会在前一个基础上递增：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">Color</span> &#123;</span></span><br><span class="line">    Red = <span class="number">1</span>,    <span class="comment">// 1</span></span><br><span class="line">    Green,      <span class="comment">// 2（默认递增1）</span></span><br><span class="line">    Blue = <span class="number">5</span>,   <span class="comment">// 5（手动指定）</span></span><br><span class="line">    Yellow      <span class="comment">// 6（递增1）</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<h4 id="（3）枚举变量的定义"><a href="#（3）枚举变量的定义" class="headerlink" title="（3）枚举变量的定义"></a>（3）枚举变量的定义</h4><ul>
+<li><p>方式1：声明后单独定义</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">Weekday</span> <span class="title">today</span>;</span></span><br><span class="line">today = Monday;  <span class="comment">// 合法：取值在枚举列表中</span></span><br><span class="line"><span class="comment">// today = 8;  // 非法：超出枚举范围（编译器可能警告，部分编译器允许但不推荐）</span></span><br></pre></td></tr></table></figure></li>
+<li><p>方式2：声明时直接定义</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">Color</span> <span class="title">c1</span> =</span> Red, c2 = Blue;</span><br></pre></td></tr></table></figure></li>
+<li><p>方式3：typedef重命名（简化书写）</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">enum</span> <span class="title">Color</span> &#123;</span></span><br><span class="line">    Red, Green, Blue</span><br><span class="line">&#125; Color;</span><br><span class="line">Color c = Green;</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="2-枚举体的核心特性"><a href="#2-枚举体的核心特性" class="headerlink" title="2. 枚举体的核心特性"></a>2. 枚举体的核心特性</h3><h4 id="（1）枚举常量是整型"><a href="#（1）枚举常量是整型" class="headerlink" title="（1）枚举常量是整型"></a>（1）枚举常量是整型</h4><p>枚举常量本质是整型值，可参与整型运算：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">Weekday</span> <span class="title">day</span> =</span> Tuesday;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;Tuesday = %d\n&quot;</span>, day);  <span class="comment">// 输出：1</span></span><br><span class="line">day++;  <span class="comment">// 合法，day变为2（Wednesday）</span></span><br></pre></td></tr></table></figure>
+<h4 id="（2）内存大小"><a href="#（2）内存大小" class="headerlink" title="（2）内存大小"></a>（2）内存大小</h4><p>枚举变量的大小与<code>int</code>相同（通常4字节），因为枚举常量本质是整型：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;sizeof(enum Color) = %d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">enum</span> Color));  <span class="comment">// 输出：4</span></span><br></pre></td></tr></table></figure>
+<h3 id="3-枚举体的应用场景"><a href="#3-枚举体的应用场景" class="headerlink" title="3. 枚举体的应用场景"></a>3. 枚举体的应用场景</h3><h4 id="（1）限定选项"><a href="#（1）限定选项" class="headerlink" title="（1）限定选项"></a>（1）限定选项</h4><p>如菜单选项、状态标识等，避免魔法数字（无意义的常量）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 用枚举表示菜单选项</span></span><br><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">MenuOption</span> &#123;</span></span><br><span class="line">    Exit = <span class="number">0</span>,    <span class="comment">// 退出</span></span><br><span class="line">    Login,       <span class="comment">// 登录（1）</span></span><br><span class="line">    Register,    <span class="comment">// 注册（2）</span></span><br><span class="line">    Query        <span class="comment">// 查询（3）</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">enum</span> <span class="title">MenuOption</span> <span class="title">choice</span>;</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请选择操作：0-退出 1-登录 2-注册 3-查询\n&quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;choice);</span><br><span class="line">    <span class="keyword">switch</span> (choice) &#123;</span><br><span class="line">        <span class="keyword">case</span> Exit:</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;退出程序\n&quot;</span>);</span><br><span class="line">            <span class="keyword">break</span>;</span><br><span class="line">        <span class="keyword">case</span> Login:</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;执行登录\n&quot;</span>);</span><br><span class="line">            <span class="keyword">break</span>;</span><br><span class="line">        <span class="comment">// 其他case...</span></span><br><span class="line">        <span class="keyword">default</span>:</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;无效选项\n&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="（2）状态标识"><a href="#（2）状态标识" class="headerlink" title="（2）状态标识"></a>（2）状态标识</h4><p>如程序运行状态、设备状态等：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 用枚举表示设备状态</span></span><br><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">DeviceStatus</span> &#123;</span></span><br><span class="line">    Offline,  <span class="comment">// 离线（0）</span></span><br><span class="line">    Online,   <span class="comment">// 在线（1）</span></span><br><span class="line">    Fault     <span class="comment">// 故障（2）</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="comment">// 设备状态变量</span></span><br><span class="line"><span class="class"><span class="keyword">enum</span> <span class="title">DeviceStatus</span> <span class="title">status</span> =</span> Online;</span><br><span class="line"><span class="keyword">if</span> (status == Online) &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;设备正常运行\n&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="三、共用体（union）：共享内存空间"><a href="#三、共用体（union）：共享内存空间" class="headerlink" title="三、共用体（union）：共享内存空间"></a>三、共用体（union）：共享内存空间</h2><p>共用体（又称联合体）是一种<strong>所有成员共享同一块内存空间</strong>的自定义类型，适用于“同一内存区域存储不同类型数据”的场景，可节省内存。</p>
+<h3 id="1-共用体的声明与定义"><a href="#1-共用体的声明与定义" class="headerlink" title="1. 共用体的声明与定义"></a>1. 共用体的声明与定义</h3><p>语法格式：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">tag</span> &#123;</span></span><br><span class="line">    member_list;  <span class="comment">// 成员变量列表（不同类型，但共享内存）</span></span><br><span class="line">&#125; variable_list;  <span class="comment">// 可选：声明时定义变量</span></span><br></pre></td></tr></table></figure>
+<h4 id="（1）普通共用体声明"><a href="#（1）普通共用体声明" class="headerlink" title="（1）普通共用体声明"></a>（1）普通共用体声明</h4><p>以“数据缓冲区”为例，声明共用体：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 共用体：存储int、float、char[4]，共享4字节内存</span></span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Data</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> i;      <span class="comment">// 整型（4字节）</span></span><br><span class="line">    <span class="type">float</span> f;    <span class="comment">// 浮点型（4字节）</span></span><br><span class="line">    <span class="type">char</span> c[<span class="number">4</span>];  <span class="comment">// 字符数组（4字节）</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>union</code>：关键字，标识共用体类型</li>
+<li>所有成员共享同一块内存，<strong>修改一个成员会覆盖其他成员的值</strong></li>
+</ul>
+<h4 id="（2）共用体变量的定义与初始化"><a href="#（2）共用体变量的定义与初始化" class="headerlink" title="（2）共用体变量的定义与初始化"></a>（2）共用体变量的定义与初始化</h4><ul>
+<li><p>定义：与结构体类似，支持声明后定义或声明时定义</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Data</span> <span class="title">d1</span>;</span>  <span class="comment">// 定义共用体变量d1</span></span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Data</span> <span class="title">d2</span> =</span> &#123;.i = <span class="number">100</span>&#125;;  <span class="comment">// 初始化：仅能初始化一个成员（共享内存）</span></span><br></pre></td></tr></table></figure></li>
+<li><p>初始化：仅能初始化第一个成员或通过指定成员初始化（避免歧义）</p>
+</li>
+</ul>
+<h3 id="2-共用体的核心特性"><a href="#2-共用体的核心特性" class="headerlink" title="2. 共用体的核心特性"></a>2. 共用体的核心特性</h3><h4 id="（1）内存共享"><a href="#（1）内存共享" class="headerlink" title="（1）内存共享"></a>（1）内存共享</h4><p>所有成员的起始地址相同，内存大小为<strong>最大成员的大小</strong>（需满足内存对齐）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Data</span> <span class="title">d</span>;</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;&amp;d.i = %p\n&quot;</span>, &amp;d.i);    <span class="comment">// 输出：0x7ffeefbff5c4（示例地址）</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;&amp;d.f = %p\n&quot;</span>, &amp;d.f);    <span class="comment">// 输出：0x7ffeefbff5c4（与i相同）</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;&amp;d.c = %p\n&quot;</span>, &amp;d.c);    <span class="comment">// 输出：0x7ffeefbff5c4（与i相同）</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;sizeof(union Data) = %d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">union</span> Data));  <span class="comment">// 输出：4（最大成员为4字节）</span></span><br></pre></td></tr></table></figure>
+<h4 id="（2）成员覆盖"><a href="#（2）成员覆盖" class="headerlink" title="（2）成员覆盖"></a>（2）成员覆盖</h4><p>修改一个成员会覆盖其他成员的值（因共享内存）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Data</span> <span class="title">d</span>;</span></span><br><span class="line">d.i = <span class="number">0x12345678</span>;  <span class="comment">// 整型赋值</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;d.i = %x\n&quot;</span>, d.i);  <span class="comment">// 输出：12345678</span></span><br><span class="line"><span class="comment">// 查看字符数组成员（受字节序影响，小端机输出：78 56 34 12）</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;d.c[0] = %x, d.c[1] = %x, d.c[2] = %x, d.c[3] = %x\n&quot;</span>,</span><br><span class="line">       d.c[<span class="number">0</span>], d.c[<span class="number">1</span>], d.c[<span class="number">2</span>], d.c[<span class="number">3</span>]);</span><br><span class="line">d.f = <span class="number">3.14f</span>;  <span class="comment">// 浮点型赋值，覆盖之前的整型值</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;d.f = %f\n&quot;</span>, d.f);  <span class="comment">// 输出：3.140000</span></span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;d.i = %x\n&quot;</span>, d.i);  <span class="comment">// 输出：4048f5c3（浮点型的二进制表示）</span></span><br></pre></td></tr></table></figure>
+<p>⚠️ 注意：成员覆盖可能导致数据异常，需确保同一时间仅使用一个成员</p>
+<h4 id="（3）内存对齐"><a href="#（3）内存对齐" class="headerlink" title="（3）内存对齐"></a>（3）内存对齐</h4><p>共用体的大小为最大成员的大小，且需满足内存对齐规则（与结构体对齐规则一致）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">U</span> &#123;</span></span><br><span class="line">    <span class="type">char</span> c;    <span class="comment">// 1字节</span></span><br><span class="line">    <span class="type">double</span> d;  <span class="comment">// 8字节（最大成员）</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;sizeof(union U) = %d\n&quot;</span>, <span class="keyword">sizeof</span>(<span class="keyword">union</span> U));  <span class="comment">// 输出：8（满足double的对齐要求）</span></span><br></pre></td></tr></table></figure>
+<h3 id="3-共用体的应用场景"><a href="#3-共用体的应用场景" class="headerlink" title="3. 共用体的应用场景"></a>3. 共用体的应用场景</h3><h4 id="（1）节省内存"><a href="#（1）节省内存" class="headerlink" title="（1）节省内存"></a>（1）节省内存</h4><p>当多个数据不同时使用，且需要存储在同一内存区域时（如 嵌入式系统 、数据缓冲区）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 嵌入式设备：同一端口可传输整型或字符型数据</span></span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">PortData</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> intData;  <span class="comment">// 传输整型数据</span></span><br><span class="line">    <span class="type">char</span> charData;<span class="comment">// 传输字符型数据</span></span><br><span class="line">&#125;;</span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">PortData</span> <span class="title">data</span>;</span></span><br><span class="line"><span class="comment">// 传输整型时使用intData</span></span><br><span class="line">data.intData = <span class="number">1234</span>;</span><br><span class="line">sendData(data.intData);</span><br><span class="line"><span class="comment">// 传输字符时使用charData</span></span><br><span class="line">data.charData = <span class="string">&#x27;A&#x27;</span>;</span><br><span class="line">sendData(data.charData);</span><br></pre></td></tr></table></figure>
+<h4 id="（2）数据类型转换（不推荐直接使用，需了解底层二进制）"><a href="#（2）数据类型转换（不推荐直接使用，需了解底层二进制）" class="headerlink" title="（2）数据类型转换（不推荐直接使用，需了解底层二进制）"></a>（2）数据类型转换（不推荐直接使用，需了解底层二进制）</h4><p>通过共用体可间接实现不同类型数据的二进制转换（如整型与浮点型）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 整型与浮点型二进制转换（仅作示例，实际需谨慎）</span></span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">Convert</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> i;</span><br><span class="line">    <span class="type">float</span> f;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">union</span> <span class="title">Convert</span> <span class="title">conv</span>;</span></span><br><span class="line">    conv.f = <span class="number">3.14f</span>;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;float 3.14 的二进制表示（整型）：%x\n&quot;</span>, conv.i);</span><br><span class="line">    conv.i = <span class="number">0x4048f5c3</span>;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;整型 4048f5c3 的浮点型表示：%f\n&quot;</span>, conv.f);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="（3）判断CPU字节序"><a href="#（3）判断CPU字节序" class="headerlink" title="（3）判断CPU字节序"></a>（3）判断CPU字节序</h4><p>字节序是CPU存储多字节数据的顺序（小端：低字节存低地址；大端：高字节存低地址），可通过共用体判断：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 判断CPU字节序</span></span><br><span class="line"><span class="class"><span class="keyword">union</span> <span class="title">EndianTest</span> &#123;</span></span><br><span class="line">    <span class="type">int</span> i;</span><br><span class="line">    <span class="type">char</span> c;</span><br><span class="line">&#125;;</span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="class"><span class="keyword">union</span> <span class="title">EndianTest</span> <span class="title">test</span>;</span></span><br><span class="line">    test.i = <span class="number">1</span>;  <span class="comment">// 二进制：00000000 00000000 00000000 00000001</span></span><br><span class="line">    <span class="keyword">if</span> (test.c == <span class="number">1</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;小端字节序\n&quot;</span>);  <span class="comment">// 低字节（01）存低地址，c获取低字节</span></span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;大端字节序\n&quot;</span>);  <span class="comment">// 高字节（01）存低地址，c获取高字节</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="四、结构体、枚举体、共用体的区别"><a href="#四、结构体、枚举体、共用体的区别" class="headerlink" title="四、结构体、枚举体、共用体的区别"></a>四、结构体、枚举体、共用体的区别</h2><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>结构体（struct）</th>
+<th>枚举体（enum）</th>
+<th>共用体（union）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内存分配</td>
+<td>各成员独立分配内存，总大小受对齐影响</td>
+<td>枚举变量为整型（通常4字节）</td>
+<td>所有成员共享内存，大小为最大成员大小（受对齐影响）</td>
+</tr>
+<tr>
+<td>成员访问</td>
+<td>可同时访问多个成员</td>
+<td>仅能取枚举列表中的常量值</td>
+<td>同一时间仅能安全访问一个成员（修改会覆盖）</td>
+</tr>
+<tr>
+<td>核心用途</td>
+<td>组合不同类型数据，描述复杂对象</td>
+<td>限定变量取值范围，提升可读性</td>
+<td>节省内存，同一内存区域存储不同类型数据</td>
+</tr>
+<tr>
+<td>初始化</td>
+<td>可初始化所有成员（顺序或指定）</td>
+<td>仅能初始化枚举列表中的常量</td>
+<td>仅能初始化一个成员（共享内存避免歧义）</td>
+</tr>
+</tbody></table>
+<h2 id="五、总结"><a href="#五、总结" class="headerlink" title="五、总结"></a>五、总结</h2><ul>
+<li>结构体：核心是“组合”，适用于描述复杂对象（如学生、链表节点），是C语言中最常用的自定义类型；</li>
+<li>枚举体：核心是“限定”，适用于离散的选项或状态（如菜单、设备状态），让代码更规范；</li>
+<li>共用体：核心是“共享”，适用于节省内存或特定数据转换场景（如嵌入式系统、字节序判断），需注意成员覆盖问题。</li>
+</ul>
+<p>合理使用这三种自定义类型，可显著提升代码的可读性、规范性和内存使用效率。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2026/01/17/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E7%BB%93%E6%9E%84%E4%BD%93%E3%80%81%E6%9E%9A%E4%B8%BE%E4%BD%93%E3%80%81%E5%85%B1%E7%94%A8%E4%BD%93/" data-id="cuidCdCHYQ2BHjRR4TknjwhuH" data-title="【C 语言】：结构体、枚举体、共用体" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/C/" rel="tag">C</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/01/17/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E8%B5%8B%E5%80%BC%E3%80%81%E6%9D%A1%E4%BB%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          【C 语言】赋值、条件与位运算
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/01/16/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E9%A2%84%E7%BC%96%E8%AF%91%E6%8C%87%E4%BB%A4/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">[C语言]：预编译指令</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

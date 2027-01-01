@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Linux 常用指令与参数速查表 | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="📁 文件与目录操作 命令 功能 常用参数 示例 ls 列出目录内容 -l 详细列表-a 显示隐藏文件-h 人性化大小-t 按时间排序 ls -la ~ cd 切换目录 . 当前目录.. 上级目录~ 家目录- 上次目录 cd &#x2F;etc pwd 显示当前目录 无 pwd mkdir 创建目录 -p 创…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux 常用指令与参数速查表">
+<meta property="og:url" content="https://cpw240.github.io/2026/01/25/My%20IT/Linux/Linux%20%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E4%B8%8E%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5%E8%A1%A8/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="📁 文件与目录操作 命令 功能 常用参数 示例 ls 列出目录内容 -l 详细列表-a 显示隐藏文件-h 人性化大小-t 按时间排序 ls -la ~ cd 切换目录 . 当前目录.. 上级目录~ 家目录- 上次目录 cd &#x2F;etc pwd 显示当前目录 无 pwd mkdir 创建目录 -p 创…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-01-25T07:32:18.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:01:24.860Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="Linux">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/Linux/Linux 常用指令与参数速查表" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/01/25/My%20IT/Linux/Linux%20%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E4%B8%8E%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5%E8%A1%A8/" class="article-date">
+  <time class="dt-published" datetime="2026-01-25T07:32:18.000Z" itemprop="datePublished">2026-01-25</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/Linux/">Linux</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Linux 常用指令与参数速查表
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="📁-文件与目录操作"><a href="#📁-文件与目录操作" class="headerlink" title="📁 文件与目录操作"></a>📁 <strong>文件与目录操作</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>ls</code></strong></td>
+<td>列出目录内容</td>
+<td><code>-l</code> 详细列表<br><code>-a</code> 显示隐藏文件<br><code>-h</code> 人性化大小<br><code>-t</code> 按时间排序</td>
+<td><code>ls -la ~</code></td>
+</tr>
+<tr>
+<td><strong><code>cd</code></strong></td>
+<td>切换目录</td>
+<td><code>.</code> 当前目录<br><code>..</code> 上级目录<br><code>~</code> 家目录<br><code>-</code> 上次目录</td>
+<td><code>cd /etc</code></td>
+</tr>
+<tr>
+<td><strong><code>pwd</code></strong></td>
+<td>显示当前目录</td>
+<td>无</td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td><strong><code>mkdir</code></strong></td>
+<td>创建目录</td>
+<td><code>-p</code> 创建多级目录<br><code>-v</code> 显示详情</td>
+<td><code>mkdir -p a/b/c</code></td>
+</tr>
+<tr>
+<td><strong><code>rmdir</code></strong></td>
+<td>删除空目录</td>
+<td><code>-p</code> 删除父目录</td>
+<td><code>rmdir test</code></td>
+</tr>
+<tr>
+<td><strong><code>cp</code></strong></td>
+<td>复制文件&#x2F;目录</td>
+<td><code>-r</code> 递归复制<br><code>-i</code> 交互确认<br><code>-v</code> 显示进度</td>
+<td><code>cp -r src dst</code></td>
+</tr>
+<tr>
+<td><strong><code>mv</code></strong></td>
+<td>移动&#x2F;重命名</td>
+<td><code>-i</code> 交互确认<br><code>-v</code> 显示进度</td>
+<td><code>mv old new</code></td>
+</tr>
+<tr>
+<td><strong><code>rm</code></strong></td>
+<td>删除文件&#x2F;目录</td>
+<td><code>-r</code> 递归删除<br><code>-f</code> 强制删除<br><code>-i</code> 交互确认</td>
+<td><code>rm -rf dir/</code></td>
+</tr>
+<tr>
+<td><strong><code>touch</code></strong></td>
+<td>创建空文件&#x2F;更新时间戳</td>
+<td><code>-a</code> 只改访问时间<br><code>-m</code> 只改修改时间</td>
+<td><code>touch file.txt</code></td>
+</tr>
+</tbody></table>
+<h2 id="📄-文件内容查看与编辑"><a href="#📄-文件内容查看与编辑" class="headerlink" title="📄 文件内容查看与编辑"></a>📄 <strong>文件内容查看与编辑</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>cat</code></strong></td>
+<td>连接并显示文件</td>
+<td><code>-n</code> 显示行号<br><code>-b</code> 非空行号</td>
+<td><code>cat -n file</code></td>
+</tr>
+<tr>
+<td><strong><code>less</code></strong></td>
+<td>分页查看文件</td>
+<td><code>/</code> 搜索<br><code>n</code> 下一个匹配<br><code>q</code> 退出</td>
+<td><code>less file</code></td>
+</tr>
+<tr>
+<td><strong><code>more</code></strong></td>
+<td>分页查看文件</td>
+<td><code>空格</code> 下一页<br><code>Enter</code> 下一行</td>
+<td><code>more file</code></td>
+</tr>
+<tr>
+<td><strong><code>head</code></strong></td>
+<td>显示文件开头</td>
+<td><code>-n 10</code> 前10行<br><code>-c 100</code> 前100字节</td>
+<td><code>head -20 file</code></td>
+</tr>
+<tr>
+<td><strong><code>tail</code></strong></td>
+<td>显示文件末尾</td>
+<td><code>-n 10</code> 后10行<br><code>-f</code> 实时追踪</td>
+<td><code>tail -f log.txt</code></td>
+</tr>
+<tr>
+<td><strong><code>nano</code></strong></td>
+<td>简单文本编辑器</td>
+<td>无</td>
+<td><code>nano file.txt</code></td>
+</tr>
+<tr>
+<td><strong><code>vim</code></strong></td>
+<td>高级文本编辑器</td>
+<td><code>i</code> 插入模式<br><code>:wq</code> 保存退出</td>
+<td><code>vim file.txt</code></td>
+</tr>
+<tr>
+<td><strong><code>grep</code></strong></td>
+<td>文本搜索</td>
+<td><code>-i</code> 忽略大小写<br><code>-r</code> 递归搜索<br><code>-n</code> 显示行号</td>
+<td><code>grep &quot;error&quot; *.log</code></td>
+</tr>
+</tbody></table>
+<h2 id="🔍-文件查找与比较"><a href="#🔍-文件查找与比较" class="headerlink" title="🔍 文件查找与比较"></a>🔍 <strong>文件查找与比较</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>find</code></strong></td>
+<td>查找文件</td>
+<td><code>-name</code> 按名称<br><code>-type</code> 按类型<br><code>-size</code> 按大小<br><code>-exec</code> 执行命令</td>
+<td><code>find / -name &quot;*.conf&quot;</code></td>
+</tr>
+<tr>
+<td><strong><code>locate</code></strong></td>
+<td>快速查找</td>
+<td><code>-i</code> 忽略大小写</td>
+<td><code>locate passwd</code></td>
+</tr>
+<tr>
+<td><strong><code>which</code></strong></td>
+<td>查找命令位置</td>
+<td>无</td>
+<td><code>which gcc</code></td>
+</tr>
+<tr>
+<td><strong><code>whereis</code></strong></td>
+<td>查找命令相关文件</td>
+<td><code>-b</code> 只找二进制<br><code>-m</code> 只找手册</td>
+<td><code>whereis ls</code></td>
+</tr>
+<tr>
+<td><strong><code>diff</code></strong></td>
+<td>比较文件差异</td>
+<td><code>-u</code> 统一格式<br><code>-r</code> 递归比较</td>
+<td><code>diff file1 file2</code></td>
+</tr>
+<tr>
+<td><strong><code>file</code></strong></td>
+<td>检测文件类型</td>
+<td>无</td>
+<td><code>file program</code></td>
+</tr>
+</tbody></table>
+<h2 id="🛠️-权限与属性"><a href="#🛠️-权限与属性" class="headerlink" title="🛠️ 权限与属性"></a>🛠️ <strong>权限与属性</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>chmod</code></strong></td>
+<td>修改权限</td>
+<td><code>u+x</code> 用户加执行<br><code>755</code> 数字权限<br><code>-R</code> 递归</td>
+<td><code>chmod 755 script.sh</code></td>
+</tr>
+<tr>
+<td><strong><code>chown</code></strong></td>
+<td>修改所有者</td>
+<td><code>user:group</code> 用户和组<br><code>-R</code> 递归</td>
+<td><code>chown user file</code></td>
+</tr>
+<tr>
+<td><strong><code>chgrp</code></strong></td>
+<td>修改所属组</td>
+<td><code>-R</code> 递归</td>
+<td><code>chgrp admin file</code></td>
+</tr>
+<tr>
+<td><strong><code>umask</code></strong></td>
+<td>设置默认权限</td>
+<td>无</td>
+<td><code>umask 022</code></td>
+</tr>
+<tr>
+<td><strong><code>stat</code></strong></td>
+<td>显示文件状态</td>
+<td>无</td>
+<td><code>stat file.txt</code></td>
+</tr>
+</tbody></table>
+<h2 id="📦-压缩与归档"><a href="#📦-压缩与归档" class="headerlink" title="📦 压缩与归档"></a>📦 <strong>压缩与归档</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>tar</code></strong></td>
+<td>打包归档</td>
+<td><code>-c</code> 创建<br><code>-x</code> 解压<br><code>-z</code> gzip压缩<br><code>-j</code> bzip2压缩<br><code>-v</code> 显示进度<br><code>-f</code> 指定文件</td>
+<td><code>tar -czvf archive.tar.gz dir/</code></td>
+</tr>
+<tr>
+<td><strong><code>gzip</code></strong></td>
+<td>gzip压缩</td>
+<td><code>-d</code> 解压<br><code>-9</code> 最大压缩</td>
+<td><code>gzip file</code></td>
+</tr>
+<tr>
+<td><strong><code>gunzip</code></strong></td>
+<td>gzip解压</td>
+<td>无</td>
+<td><code>gunzip file.gz</code></td>
+</tr>
+<tr>
+<td><strong><code>zip</code></strong></td>
+<td>zip压缩</td>
+<td><code>-r</code> 递归<br><code>-9</code> 最大压缩</td>
+<td><code>zip -r archive.zip dir/</code></td>
+</tr>
+<tr>
+<td><strong><code>unzip</code></strong></td>
+<td>zip解压</td>
+<td><code>-l</code> 列表<br><code>-d</code> 指定目录</td>
+<td><code>unzip archive.zip</code></td>
+</tr>
+</tbody></table>
+<h2 id="💾-磁盘与存储"><a href="#💾-磁盘与存储" class="headerlink" title="💾 磁盘与存储"></a>💾 <strong>磁盘与存储</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>df</code></strong></td>
+<td>磁盘空间</td>
+<td><code>-h</code> 人性化<br><code>-T</code> 显示类型</td>
+<td><code>df -h</code></td>
+</tr>
+<tr>
+<td><strong><code>du</code></strong></td>
+<td>目录大小</td>
+<td><code>-h</code> 人性化<br><code>-s</code> 总计<br><code>--max-depth=N</code> 深度</td>
+<td><code>du -sh ~</code></td>
+</tr>
+<tr>
+<td><strong><code>mount</code></strong></td>
+<td>挂载设备</td>
+<td><code>-t</code> 文件系统类型</td>
+<td><code>mount /dev/sda1 /mnt</code></td>
+</tr>
+<tr>
+<td><strong><code>umount</code></strong></td>
+<td>卸载设备</td>
+<td><code>-l</code> 懒惰卸载</td>
+<td><code>umount /mnt</code></td>
+</tr>
+<tr>
+<td><strong><code>fdisk</code></strong></td>
+<td>磁盘分区</td>
+<td><code>-l</code> 列出分区</td>
+<td><code>fdisk -l</code></td>
+</tr>
+<tr>
+<td><strong><code>lsblk</code></strong></td>
+<td>列出块设备</td>
+<td>无</td>
+<td><code>lsblk</code></td>
+</tr>
+</tbody></table>
+<h2 id="🔄-输入输出重定向"><a href="#🔄-输入输出重定向" class="headerlink" title="🔄 输入输出重定向"></a>🔄 <strong>输入输出重定向</strong></h2><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>功能</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>&gt;</code></strong></td>
+<td>输出重定向（覆盖）</td>
+<td><code>echo &quot;hi&quot; &gt; file</code></td>
+</tr>
+<tr>
+<td><strong><code>&gt;&gt;</code></strong></td>
+<td>输出重定向（追加）</td>
+<td><code>echo &quot;hi&quot; &gt;&gt; file</code></td>
+</tr>
+<tr>
+<td><strong><code>&lt;</code></strong></td>
+<td>输入重定向</td>
+<td><code>cat &lt; file</code></td>
+</tr>
+<tr>
+<td><strong><code>2&gt;</code></strong></td>
+<td>错误输出重定向</td>
+<td><code>command 2&gt; error.log</code></td>
+</tr>
+<tr>
+<td><strong><code>&amp;&gt;</code></strong></td>
+<td>所有输出重定向</td>
+<td><code>command &amp;&gt; all.log</code></td>
+</tr>
+<tr>
+<td><strong><code>|</code></strong></td>
+<td>管道</td>
+<td><code>ls | grep txt</code></td>
+</tr>
+<tr>
+<td><strong><code>| tee</code></strong></td>
+<td>同时输出到文件和屏幕</td>
+<td><code>ls | tee list.txt</code></td>
+</tr>
+</tbody></table>
+<h2 id="⚙️-进程管理"><a href="#⚙️-进程管理" class="headerlink" title="⚙️ 进程管理"></a>⚙️ <strong>进程管理</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>ps</code></strong></td>
+<td>显示进程</td>
+<td><code>-e</code> 所有进程<br><code>-f</code> 完整格式<br><code>-aux</code> 常用组合</td>
+<td><code>ps aux</code></td>
+</tr>
+<tr>
+<td><strong><code>top</code></strong></td>
+<td>动态进程查看</td>
+<td><code>-p PID</code> 指定进程</td>
+<td><code>top</code></td>
+</tr>
+<tr>
+<td><strong><code>htop</code></strong></td>
+<td>增强版top</td>
+<td>无</td>
+<td><code>htop</code></td>
+</tr>
+<tr>
+<td><strong><code>kill</code></strong></td>
+<td>终止进程</td>
+<td><code>-9</code> 强制终止<br><code>-15</code> 优雅终止</td>
+<td><code>kill -9 PID</code></td>
+</tr>
+<tr>
+<td><strong><code>killall</code></strong></td>
+<td>按名终止进程</td>
+<td><code>-9</code> 强制终止</td>
+<td><code>killall firefox</code></td>
+</tr>
+<tr>
+<td><strong><code>pkill</code></strong></td>
+<td>按模式终止</td>
+<td><code>-9</code> 强制终止</td>
+<td><code>pkill chrome</code></td>
+</tr>
+<tr>
+<td><strong><code>jobs</code></strong></td>
+<td>显示后台作业</td>
+<td>无</td>
+<td><code>jobs</code></td>
+</tr>
+<tr>
+<td><strong><code>bg</code></strong></td>
+<td>后台运行</td>
+<td><code>%N</code> 作业号</td>
+<td><code>bg %1</code></td>
+</tr>
+<tr>
+<td><strong><code>fg</code></strong></td>
+<td>前台运行</td>
+<td><code>%N</code> 作业号</td>
+<td><code>fg %1</code></td>
+</tr>
+<tr>
+<td><strong><code>&amp;</code></strong></td>
+<td>后台运行命令</td>
+<td>无</td>
+<td><code>command &amp;</code></td>
+</tr>
+<tr>
+<td><strong><code>nohup</code></strong></td>
+<td>忽略挂起运行</td>
+<td>无</td>
+<td><code>nohup command &amp;</code></td>
+</tr>
+</tbody></table>
+<h2 id="🌐-网络相关"><a href="#🌐-网络相关" class="headerlink" title="🌐 网络相关"></a>🌐 <strong>网络相关</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>ping</code></strong></td>
+<td>网络连通测试</td>
+<td><code>-c N</code> 发送次数<br><code>-i N</code> 间隔秒数</td>
+<td><code>ping -c 4 google.com</code></td>
+</tr>
+<tr>
+<td><strong><code>ifconfig</code></strong></td>
+<td>网络接口配置</td>
+<td><code>-a</code> 显示所有</td>
+<td><code>ifconfig eth0</code></td>
+</tr>
+<tr>
+<td><strong><code>ip</code></strong></td>
+<td>新网络配置工具</td>
+<td><code>addr</code> 地址<br><code>link</code> 链路<br><code>route</code> 路由</td>
+<td><code>ip addr show</code></td>
+</tr>
+<tr>
+<td><strong><code>netstat</code></strong></td>
+<td>网络状态</td>
+<td><code>-t</code> TCP<br><code>-u</code> UDP<br><code>-l</code> 监听<br><code>-n</code> 数字格式<br><code>-p</code> 显示PID</td>
+<td><code>netstat -tulnp</code></td>
+</tr>
+<tr>
+<td><strong><code>ss</code></strong></td>
+<td>socket统计</td>
+<td>同netstat但更快</td>
+<td><code>ss -tuln</code></td>
+</tr>
+<tr>
+<td><strong><code>curl</code></strong></td>
+<td>传输数据</td>
+<td><code>-O</code> 保存文件<br><code>-L</code> 跟随重定向<br><code>-v</code> 详细信息</td>
+<td><code>curl -O http://example.com/file</code></td>
+</tr>
+<tr>
+<td><strong><code>wget</code></strong></td>
+<td>下载文件</td>
+<td><code>-c</code> 断点续传<br><code>-r</code> 递归下载</td>
+<td><code>wget http://example.com/file</code></td>
+</tr>
+<tr>
+<td><strong><code>ssh</code></strong></td>
+<td>安全远程登录</td>
+<td><code>-p</code> 指定端口<br><code>-i</code> 密钥文件</td>
+<td><code>ssh user@host</code></td>
+</tr>
+<tr>
+<td><strong><code>scp</code></strong></td>
+<td>安全复制</td>
+<td><code>-r</code> 递归<br><code>-P</code> 端口</td>
+<td><code>scp file user@host:/path</code></td>
+</tr>
+</tbody></table>
+<h2 id="🔧-系统信息与管理"><a href="#🔧-系统信息与管理" class="headerlink" title="🔧 系统信息与管理"></a>🔧 <strong>系统信息与管理</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>uname</code></strong></td>
+<td>系统信息</td>
+<td><code>-a</code> 所有信息<br><code>-r</code> 内核版本</td>
+<td><code>uname -a</code></td>
+</tr>
+<tr>
+<td><strong><code>who</code></strong></td>
+<td>登录用户</td>
+<td><code>-a</code> 所有信息</td>
+<td><code>who</code></td>
+</tr>
+<tr>
+<td><strong><code>whoami</code></strong></td>
+<td>当前用户</td>
+<td>无</td>
+<td><code>whoami</code></td>
+</tr>
+<tr>
+<td><strong><code>id</code></strong></td>
+<td>用户ID信息</td>
+<td><code>-u</code> 用户ID<br><code>-g</code> 组ID</td>
+<td><code>id</code></td>
+</tr>
+<tr>
+<td><strong><code>date</code></strong></td>
+<td>日期时间</td>
+<td><code>+%F</code> 年月日<br><code>+%T</code> 时分秒</td>
+<td><code>date +&quot;%Y-%m-%d %H:%M:%S&quot;</code></td>
+</tr>
+<tr>
+<td><strong><code>cal</code></strong></td>
+<td>日历</td>
+<td><code>-y</code> 全年<br><code>-3</code> 三个月</td>
+<td><code>cal 2024</code></td>
+</tr>
+<tr>
+<td><strong><code>uptime</code></strong></td>
+<td>运行时间</td>
+<td>无</td>
+<td><code>uptime</code></td>
+</tr>
+<tr>
+<td><strong><code>free</code></strong></td>
+<td>内存使用</td>
+<td><code>-h</code> 人性化<br><code>-m</code> MB单位</td>
+<td><code>free -h</code></td>
+</tr>
+<tr>
+<td><strong><code>history</code></strong></td>
+<td>命令历史</td>
+<td><code>-c</code> 清空<br><code>N</code> 最近N条</td>
+<td><code>history 20</code></td>
+</tr>
+<tr>
+<td><strong><code>sudo</code></strong></td>
+<td>以root执行</td>
+<td><code>-u user</code> 指定用户</td>
+<td><code>sudo apt update</code></td>
+</tr>
+<tr>
+<td><strong><code>su</code></strong></td>
+<td>切换用户</td>
+<td><code>-</code> 完整环境<br><code>-c</code> 执行命令</td>
+<td><code>su - root</code></td>
+</tr>
+<tr>
+<td><strong><code>passwd</code></strong></td>
+<td>修改密码</td>
+<td>无</td>
+<td><code>passwd</code></td>
+</tr>
+<tr>
+<td><strong><code>shutdown</code></strong></td>
+<td>关机</td>
+<td><code>-h now</code> 立即关机<br><code>-r</code> 重启<br><code>+10</code> 10分钟后</td>
+<td><code>shutdown -h now</code></td>
+</tr>
+<tr>
+<td><strong><code>reboot</code></strong></td>
+<td>重启</td>
+<td>无</td>
+<td><code>reboot</code></td>
+</tr>
+</tbody></table>
+<h2 id="📦-软件包管理（Ubuntu-Debian）"><a href="#📦-软件包管理（Ubuntu-Debian）" class="headerlink" title="📦 软件包管理（Ubuntu&#x2F;Debian）"></a>📦 <strong>软件包管理（Ubuntu&#x2F;Debian）</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>apt</code></strong></td>
+<td>包管理工具</td>
+<td><code>update</code> 更新列表<br><code>upgrade</code> 升级包<br><code>install</code> 安装<br><code>remove</code> 卸载<br><code>search</code> 搜索</td>
+<td><code>sudo apt install gcc</code></td>
+</tr>
+<tr>
+<td><strong><code>dpkg</code></strong></td>
+<td>包管理器</td>
+<td><code>-i</code> 安装<br><code>-l</code> 列表<br><code>-r</code> 删除</td>
+<td><code>dpkg -i package.deb</code></td>
+</tr>
+<tr>
+<td><strong><code>snap</code></strong></td>
+<td>snap包管理</td>
+<td><code>install</code> 安装<br><code>list</code> 列表<br><code>remove</code> 删除</td>
+<td><code>snap install code</code></td>
+</tr>
+</tbody></table>
+<h2 id="🐚-Shell相关"><a href="#🐚-Shell相关" class="headerlink" title="🐚 Shell相关"></a>🐚 <strong>Shell相关</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>echo</code></strong></td>
+<td>输出文本</td>
+<td><code>-e</code> 解释转义<br><code>-n</code> 不换行</td>
+<td><code>echo -e &quot;Line1\nLine2&quot;</code></td>
+</tr>
+<tr>
+<td><strong><code>alias</code></strong></td>
+<td>命令别名</td>
+<td>无</td>
+<td><code>alias ll=&#39;ls -l&#39;</code></td>
+</tr>
+<tr>
+<td><strong><code>unalias</code></strong></td>
+<td>删除别名</td>
+<td>无</td>
+<td><code>unalias ll</code></td>
+</tr>
+<tr>
+<td><strong><code>export</code></strong></td>
+<td>设置环境变量</td>
+<td>无</td>
+<td><code>export PATH=$PATH:/new/path</code></td>
+</tr>
+<tr>
+<td><strong><code>source</code></strong></td>
+<td>执行脚本</td>
+<td>无</td>
+<td><code>source ~/.bashrc</code></td>
+</tr>
+<tr>
+<td><strong><code>.</code></strong></td>
+<td>同source</td>
+<td>无</td>
+<td><code>. ~/.bashrc</code></td>
+</tr>
+<tr>
+<td><strong><code>type</code></strong></td>
+<td>查看命令类型</td>
+<td>无</td>
+<td><code>type ls</code></td>
+</tr>
+<tr>
+<td><strong><code>man</code></strong></td>
+<td>查看手册</td>
+<td><code>-k</code> 关键词搜索</td>
+<td><code>man ls</code></td>
+</tr>
+<tr>
+<td><strong><code>whatis</code></strong></td>
+<td>命令简要说明</td>
+<td>无</td>
+<td><code>whatis ls</code></td>
+</tr>
+<tr>
+<td><strong><code>apropos</code></strong></td>
+<td>搜索手册</td>
+<td>无</td>
+<td><code>apropos network</code></td>
+</tr>
+<tr>
+<td><strong><code>clear</code></strong></td>
+<td>清屏</td>
+<td>无</td>
+<td><code>clear</code></td>
+</tr>
+<tr>
+<td><strong><code>exit</code></strong></td>
+<td>退出shell</td>
+<td>无</td>
+<td><code>exit</code></td>
+</tr>
+</tbody></table>
+<h2 id="🔗-链接与文件系统"><a href="#🔗-链接与文件系统" class="headerlink" title="🔗 链接与文件系统"></a>🔗 <strong>链接与文件系统</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>ln</code></strong></td>
+<td>创建链接</td>
+<td><code>-s</code> 符号链接<br><code>-f</code> 强制创建</td>
+<td><code>ln -s target link</code></td>
+</tr>
+<tr>
+<td><strong><code>readlink</code></strong></td>
+<td>查看链接目标</td>
+<td><code>-f</code> 规范路径</td>
+<td><code>readlink /bin/sh</code></td>
+</tr>
+</tbody></table>
+<h2 id="📊-文本处理"><a href="#📊-文本处理" class="headerlink" title="📊 文本处理"></a>📊 <strong>文本处理</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>grep</code></strong></td>
+<td>文本搜索</td>
+<td><code>-E</code> 扩展正则<br><code>-v</code> 反向匹配<br><code>-o</code> 只输出匹配部分</td>
+<td><code>grep -E &quot;^[A-Z]&quot; file</code></td>
+</tr>
+<tr>
+<td><strong><code>sed</code></strong></td>
+<td>流编辑器</td>
+<td><code>-i</code> 原地编辑<br><code>-n</code> 静默模式<br><code>s/old/new/g</code> 替换</td>
+<td><code>sed &#39;s/old/new/g&#39; file</code></td>
+</tr>
+<tr>
+<td><strong><code>awk</code></strong></td>
+<td>文本处理语言</td>
+<td><code>-F</code> 字段分隔符<br><code>&#39;{print $1}&#39;</code> 打印第一列</td>
+<td><code>awk &#39;{print $1,$3}&#39; file</code></td>
+</tr>
+</tbody></table>
+<h2 id="🔨-编译与开发"><a href="#🔨-编译与开发" class="headerlink" title="🔨 编译与开发"></a>🔨 <strong>编译与开发</strong></h2><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>常用参数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>gcc</code></strong></td>
+<td>C编译器</td>
+<td><code>-c</code> 只编译<br><code>-o</code> 输出文件<br><code>-g</code> 调试信息<br><code>-O2</code> 优化级别<br><code>-Wall</code> 所有警告</td>
+<td><code>gcc -o program source.c</code></td>
+</tr>
+<tr>
+<td><strong><code>make</code></strong></td>
+<td>构建工具</td>
+<td><code>-jN</code> 并行编译<br><code>clean</code> 清理</td>
+<td><code>make -j4</code></td>
+</tr>
+<tr>
+<td><strong><code>gdb</code></strong></td>
+<td>调试器</td>
+<td><code>-tui</code> 文本界面<br><code>-q</code> 安静模式</td>
+<td><code>gdb program</code></td>
+</tr>
+<tr>
+<td><strong><code>objdump</code></strong></td>
+<td>反汇编</td>
+<td><code>-d</code> 反汇编<br><code>-h</code> 段信息<br><code>-s</code> 显示内容</td>
+<td><code>objdump -d program</code></td>
+</tr>
+<tr>
+<td><strong><code>readelf</code></strong></td>
+<td>ELF文件分析</td>
+<td><code>-h</code> 文件头<br><code>-S</code> 段信息<br><code>-s</code> 符号表</td>
+<td><code>readelf -h program</code></td>
+</tr>
+<tr>
+<td><strong><code>nm</code></strong></td>
+<td>符号查看</td>
+<td><code>-D</code> 动态符号<br><code>-S</code> 大小</td>
+<td><code>nm program</code></td>
+</tr>
+<tr>
+<td><strong><code>strip</code></strong></td>
+<td>去除符号</td>
+<td>无</td>
+<td><code>strip program</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="🎯-常用快捷键（终端内）"><a href="#🎯-常用快捷键（终端内）" class="headerlink" title="🎯 常用快捷键（终端内）"></a>🎯 <strong>常用快捷键（终端内）</strong></h2><table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>Ctrl + C</code></strong></td>
+<td>终止当前命令</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + Z</code></strong></td>
+<td>暂停当前命令（可用fg恢复）</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + D</code></strong></td>
+<td>退出shell&#x2F;文件结束</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + A</code></strong></td>
+<td>光标到行首</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + E</code></strong></td>
+<td>光标到行尾</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + U</code></strong></td>
+<td>删除光标前所有</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + K</code></strong></td>
+<td>删除光标后所有</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + W</code></strong></td>
+<td>删除前一个单词</td>
+</tr>
+<tr>
+<td><strong><code>Ctrl + R</code></strong></td>
+<td>搜索历史命令</td>
+</tr>
+<tr>
+<td><strong><code>Tab</code></strong></td>
+<td>命令&#x2F;路径补全</td>
+</tr>
+<tr>
+<td><strong><code>↑ / ↓</code></strong></td>
+<td>历史命令导航</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="📋-常用通配符"><a href="#📋-常用通配符" class="headerlink" title="📋 常用通配符"></a>📋 <strong>常用通配符</strong></h2><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>功能</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>*</code></strong></td>
+<td>匹配任意字符</td>
+<td><code>ls *.txt</code></td>
+</tr>
+<tr>
+<td><strong><code>?</code></strong></td>
+<td>匹配单个字符</td>
+<td><code>ls file?.txt</code></td>
+</tr>
+<tr>
+<td><strong><code>[]</code></strong></td>
+<td>匹配字符集</td>
+<td><code>ls file[123].txt</code></td>
+</tr>
+<tr>
+<td><strong><code>{}</code></strong></td>
+<td>生成序列</td>
+<td><code>mkdir dir{1..3}</code></td>
+</tr>
+<tr>
+<td><strong><code>~</code></strong></td>
+<td>用户家目录</td>
+<td><code>cd ~</code></td>
+</tr>
+</tbody></table>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2026/01/25/My%20IT/Linux/Linux%20%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E4%B8%8E%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5%E8%A1%A8/" data-id="cuiddeISNcUQXnvzs1MRONEJH" data-title="Linux 常用指令与参数速查表" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/05/01/My%20IT/Linux/%E3%80%90Linux%20%E5%9F%BA%E7%A1%80%20IO%E3%80%91%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C%E3%80%81%E6%96%87%E4%BB%B6%E6%8F%8F%E8%BF%B0%E7%AC%A6%E3%80%81%E9%87%8D%E5%AE%9A%E5%90%91/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          【Linux 基础 IO】文件操作、文件描述符、重定向
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/01/17/My%20IT/C/%E3%80%90C%20%E8%AF%AD%E8%A8%80%E3%80%91%E8%B5%8B%E5%80%BC%E3%80%81%E6%9D%A1%E4%BB%B6%E4%B8%8E%E4%BD%8D%E8%BF%90%E7%AE%97/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">【C 语言】赋值、条件与位运算</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

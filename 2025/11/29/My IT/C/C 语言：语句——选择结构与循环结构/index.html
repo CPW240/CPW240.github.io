@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>C语言：语句——选择结构与循环结构 | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="C语言：语句——选择结构与循环结构一、选择结构选择结构的核心是“根据条件真假执行不同代码”，C语言提供if系列和switch-case两种实现方式，适用于不同场景。 1.1 if系列语句：灵活的条件判断if系列语句通过布尔表达式（真&#x2F;假）控制代码执行，支持单分支、双分支、多分支和嵌套，灵活…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="C语言：语句——选择结构与循环结构">
+<meta property="og:url" content="https://cpw240.github.io/2025/11/29/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%EF%BC%9A%E8%AF%AD%E5%8F%A5%E2%80%94%E2%80%94%E9%80%89%E6%8B%A9%E7%BB%93%E6%9E%84%E4%B8%8E%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="C语言：语句——选择结构与循环结构一、选择结构选择结构的核心是“根据条件真假执行不同代码”，C语言提供if系列和switch-case两种实现方式，适用于不同场景。 1.1 if系列语句：灵活的条件判断if系列语句通过布尔表达式（真&#x2F;假）控制代码执行，支持单分支、双分支、多分支和嵌套，灵活…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-11-29T00:35:58.000Z">
+<meta property="article:modified_time" content="2027-01-01T01:58:52.277Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="C">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/C/C 语言：语句——选择结构与循环结构" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2025/11/29/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%EF%BC%9A%E8%AF%AD%E5%8F%A5%E2%80%94%E2%80%94%E9%80%89%E6%8B%A9%E7%BB%93%E6%9E%84%E4%B8%8E%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84/" class="article-date">
+  <time class="dt-published" datetime="2025-11-29T00:35:58.000Z" itemprop="datePublished">2025-11-29</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/C/">C</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      C语言：语句——选择结构与循环结构
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h2 id="C语言：语句——选择结构与循环结构"><a href="#C语言：语句——选择结构与循环结构" class="headerlink" title="C语言：语句——选择结构与循环结构"></a>C语言：语句——选择结构与循环结构</h2><h3 id="一、选择结构"><a href="#一、选择结构" class="headerlink" title="一、选择结构"></a>一、选择结构</h3><p>选择结构的核心是“根据条件真假执行不同代码”，C语言提供<code>if</code>系列和<code>switch-case</code>两种实现方式，适用于不同场景。</p>
+<h4 id="1-1-if系列语句：灵活的条件判断"><a href="#1-1-if系列语句：灵活的条件判断" class="headerlink" title="1.1 if系列语句：灵活的条件判断"></a>1.1 if系列语句：灵活的条件判断</h4><p><code>if</code>系列语句通过布尔表达式（真&#x2F;假）控制代码执行，支持单分支、双分支、多分支和嵌套，灵活性极高。</p>
+<h5 id="（1）核心语法与逻辑拆解"><a href="#（1）核心语法与逻辑拆解" class="headerlink" title="（1）核心语法与逻辑拆解"></a>（1）核心语法与逻辑拆解</h5><table>
+<thead>
+<tr>
+<th>语句类型</th>
+<th>语法格式</th>
+<th>核心逻辑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单分支if</td>
+<td><code>if (条件) { 代码块; }</code></td>
+<td>条件为真则执行代码块，假则跳过</td>
+</tr>
+<tr>
+<td>双分支if-else</td>
+<td><code>if (条件) { 代码块1; } else { 代码块2; }</code></td>
+<td>条件为真执行代码块1，假则执行代码块2（二选一）</td>
+</tr>
+<tr>
+<td>多分支if-else if</td>
+<td><code>if (条件1) { ... } else if (条件2) { ... } else { ... }</code></td>
+<td>依次判断条件，满足第一个条件即执行对应代码块，后续条件不再判断（互斥）</td>
+</tr>
+<tr>
+<td>嵌套if</td>
+<td><code>if (外层条件) { if (内层条件) { ... } else { ... } }</code></td>
+<td>外层条件满足后，再判断内层条件（适合多维度判断）</td>
+</tr>
+</tbody></table>
+<h5 id="（2）实例"><a href="#（2）实例" class="headerlink" title="（2）实例"></a>（2）实例</h5><h6 id="①-单分支与双分支（基础场景）"><a href="#①-单分支与双分支（基础场景）" class="headerlink" title="① 单分支与双分支（基础场景）"></a>① 单分支与双分支（基础场景）</h6><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> score;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;请输入成绩: &quot;</span>);</span><br><span class="line"><span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;score);</span><br><span class="line"><span class="comment">// 单分支if：仅判断“及格”情况</span></span><br><span class="line"><span class="keyword">if</span> (score &gt;= <span class="number">60</span> &amp;&amp; score &lt;= <span class="number">100</span>) &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;恭喜，及格了！\n&quot;</span>);    &#125;</span><br><span class="line"><span class="comment">// 双分支if-else：及格/不及格二选一</span></span><br><span class="line"><span class="keyword">if</span> (score &gt;= <span class="number">90</span> &amp;&amp; score &lt;= <span class="number">100</span>) &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;优秀！\n&quot;</span>);</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;继续努力！\n&quot;</span>);    &#125;</span><br></pre></td></tr></table></figure>
+<p><strong>关键细节</strong>：</p>
+<ul>
+<li>条件表达式必须是“布尔值”（C语言中0为假，非0为真）；</li>
+<li>若代码块只有1行，<code>{}</code>可省略，但建议始终加上（避免后续扩展代码出错）；</li>
+<li>多条件判断需用<code>&amp;&amp;</code>（逻辑与）、<code>||</code>（逻辑或）连接，注意优先级（<code>&amp;&amp;</code>高于<code>||</code>）。</li>
+</ul>
+<h6 id="②-多分支if-else-if（范围判断）"><a href="#②-多分支if-else-if（范围判断）" class="headerlink" title="② 多分支if-else if（范围判断）"></a>② 多分支if-else if（范围判断）</h6><p>适合“连续区间判断”（如成绩等级、年龄分段）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> score;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请输入成绩(0-100): &quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;score);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 多分支：互斥条件，从高到低判断</span></span><br><span class="line">    <span class="keyword">if</span> (score &gt;= <span class="number">90</span> &amp;&amp; score &lt;= <span class="number">100</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;成绩等级: A（优秀）\n&quot;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (score &gt;= <span class="number">80</span>) &#123; <span class="comment">// 隐含条件：score &lt; 90</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;成绩等级: B（良好）\n&quot;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (score &gt;= <span class="number">70</span>) &#123; <span class="comment">// 隐含条件：score &lt; 80</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;成绩等级: C（中等）\n&quot;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (score &gt;= <span class="number">60</span>) &#123; <span class="comment">// 隐含条件：score &lt; 70</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;成绩等级: D（及格）\n&quot;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (score &gt;= <span class="number">0</span>) &#123; <span class="comment">// 处理0-59的无效成绩</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;成绩等级: E（不及格）\n&quot;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;输入无效！成绩应在0-100之间\n&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>逻辑优化</strong>：<br>多分支判断时，建议按“条件范围从大到小&#x2F;从小到大”排序，避免条件重叠；最后加<code>else</code>处理所有异常情况（如输入负数），增强程序健壮性。</p>
+<h6 id="③-嵌套if（多维度判断）"><a href="#③-嵌套if（多维度判断）" class="headerlink" title="③ 嵌套if（多维度判断）"></a>③ 嵌套if（多维度判断）</h6><p>适合“先满足外层条件，再判断内层条件”（如“成年+性别”判断）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line">    <span class="type">char</span> gender;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请输入年龄: &quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;age);</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请输入性别(M/F): &quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot; %c&quot;</span>, &amp;gender); <span class="comment">// 空格用于吸收前一个输入的回车符</span></span><br><span class="line">    <span class="comment">// 外层判断“是否成年”，内层判断“性别”</span></span><br><span class="line">    <span class="keyword">if</span> (age &gt;= <span class="number">18</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span> (gender == <span class="string">&#x27;M&#x27;</span> || gender == <span class="string">&#x27;m&#x27;</span>) &#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;成年男性\n&quot;</span>);</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (gender == <span class="string">&#x27;F&#x27;</span> || gender == <span class="string">&#x27;f&#x27;</span>) &#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;成年女性\n&quot;</span>);</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;性别输入错误\n&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;未成年人\n&quot;</span>);</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+<h4 id="1-2-switch-case语句：高效的多值匹配"><a href="#1-2-switch-case语句：高效的多值匹配" class="headerlink" title="1.2 switch-case语句：高效的多值匹配"></a>1.2 switch-case语句：高效的多值匹配</h4><p><code>switch-case</code>适用于“变量与多个固定值匹配”的场景（如菜单选择、月份判断），执行效率高于多分支<code>if-else if</code>，语法更简洁。</p>
+<h5 id="（1）核心语法与逻辑原理"><a href="#（1）核心语法与逻辑原理" class="headerlink" title="（1）核心语法与逻辑原理"></a>（1）核心语法与逻辑原理</h5><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">switch</span> (变量) &#123;</span><br><span class="line">    <span class="keyword">case</span> 值<span class="number">1</span>: 代码块<span class="number">1</span>; <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> 值<span class="number">2</span>: 代码块<span class="number">2</span>; <span class="keyword">break</span>;</span><br><span class="line">    ...</span><br><span class="line">    <span class="keyword">default</span>: 默认代码块; <span class="keyword">break</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>逻辑拆解</strong>：</p>
+<ol>
+<li>变量与<code>case</code>后的值进行“全等匹配”（仅支持整数&#x2F;字符&#x2F;枚举类型，不支持浮点数、字符串）；</li>
+<li>匹配成功后，从该<code>case</code>开始顺序执行，直到遇到<code>break</code>或<code>switch</code>结束；</li>
+<li>若所有<code>case</code>都不匹配，执行<code>default</code>（可选，但建议加上，处理异常情况）。</li>
+</ol>
+<h5 id="（2）关键特性：穿透性（灵活运用-避坑）"><a href="#（2）关键特性：穿透性（灵活运用-避坑）" class="headerlink" title="（2）关键特性：穿透性（灵活运用+避坑）"></a>（2）关键特性：穿透性（灵活运用+避坑）</h5><p><code>switch-case</code>的“穿透性”是核心特性——若<code>case</code>后没有<code>break</code>，会继续执行下一个<code>case</code>的代码</p>
+<h6 id="①-穿透性"><a href="#①-穿透性" class="headerlink" title="① 穿透性"></a>① 穿透性</h6><p>例如“按月份判断季节”：12、1、2月都是冬季，无需重复写代码：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> month;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;请输入月份(1-12): &quot;</span>);</span><br><span class="line"><span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;month);</span><br><span class="line">    <span class="keyword">switch</span> (month) &#123;</span><br><span class="line">    <span class="keyword">case</span> <span class="number">12</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">1</span>:  <span class="comment">// 穿透：case12匹配后，会执行case1、case2的代码</span></span><br><span class="line">    <span class="keyword">case</span> <span class="number">2</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d月是冬季\n&quot;</span>, month);</span><br><span class="line">        <span class="keyword">break</span>; <span class="comment">// 终止穿透</span></span><br><span class="line">    <span class="keyword">case</span> <span class="number">3</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">4</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">5</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d月是春季\n&quot;</span>, month);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="number">6</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">7</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">8</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d月是夏季\n&quot;</span>, month);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="number">9</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">10</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="number">11</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d月是秋季\n&quot;</span>, month);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">default</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;无效的月份!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h6 id="②-避免无意穿透"><a href="#②-避免无意穿透" class="headerlink" title="② 避免无意穿透"></a>② 避免无意穿透</h6><p>若忘记写<code>break</code>，会导致“多case执行”的bug：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 错误示例：case1后无break</span></span><br><span class="line"><span class="keyword">switch</span> (choice) &#123;</span><br><span class="line">    <span class="keyword">case</span> <span class="number">1</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;查询余额\n&quot;</span>); <span class="comment">// 执行后会继续执行case2的代码</span></span><br><span class="line">    <span class="keyword">case</span> <span class="number">2</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;存款\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">// 若choice=1，会输出：查询余额 存款（不符合预期）</span></span><br></pre></td></tr></table></figure>
+<h5 id="（3）字符类型的switch-case（大小写兼容）"><a href="#（3）字符类型的switch-case（大小写兼容）" class="headerlink" title="（3）字符类型的switch-case（大小写兼容）"></a>（3）字符类型的switch-case（大小写兼容）</h5><p>通过<code>case &#39;A&#39;: case &#39;a&#39;:</code>的方式，可兼容大小写输入，无需额外判断：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">char</span> grade;</span><br><span class="line"><span class="built_in">printf</span>(<span class="string">&quot;请输入成绩等级(A-E): &quot;</span>);</span><br><span class="line"><span class="built_in">scanf</span>(<span class="string">&quot;%c&quot;</span>, &amp;grade);</span><br><span class="line"></span><br><span class="line"><span class="keyword">switch</span> (grade) &#123;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;A&#x27;</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;a&#x27;</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;优秀!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;B&#x27;</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;b&#x27;</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;良好!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;C&#x27;</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;c&#x27;</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;中等!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;D&#x27;</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;d&#x27;</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;及格!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;E&#x27;</span>:</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&#x27;e&#x27;</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;不及格!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">    <span class="keyword">default</span>:</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;无效的等级!\n&quot;</span>);</span><br><span class="line">        <span class="keyword">break</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="1-3-if-vs-switch-case"><a href="#1-3-if-vs-switch-case" class="headerlink" title="1.3 if vs switch-case"></a>1.3 if vs switch-case</h4><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>if系列语句</th>
+<th>switch-case语句</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>匹配类型</td>
+<td>支持范围判断（如<code>score &gt;= 60</code>）、复杂条件</td>
+<td>仅支持固定值匹配（如<code>choice=1</code>）</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>高（可嵌套、多条件组合）</td>
+<td>低（仅固定值匹配）</td>
+</tr>
+<tr>
+<td>执行效率</td>
+<td>多分支时较低（依次判断）</td>
+<td>较高（直接匹配case，无顺序依赖）</td>
+</tr>
+<tr>
+<td>代码简洁性</td>
+<td>多分支时冗长</td>
+<td>多值匹配时简洁（避免重复条件判断）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>成绩等级、年龄分段等范围判断</td>
+<td>菜单选择、月份、运算符等固定值匹配</td>
+</tr>
+</tbody></table>
+<h3 id="二、循环结构"><a href="#二、循环结构" class="headerlink" title="二、循环结构"></a>二、循环结构</h3><p>循环结构的核心是“满足条件时重复执行代码块”，C提供<code>for</code>、<code>while</code>、<code>do-while</code>三种循环，以及<code>break</code>、<code>continue</code>、<code>goto</code>三种循环控制语句。</p>
+<h4 id="2-1-三种循环的核心差异与用法"><a href="#2-1-三种循环的核心差异与用法" class="headerlink" title="2.1 三种循环的核心差异与用法"></a>2.1 三种循环的核心差异与用法</h4><p>三种循环的本质都是“条件判断+重复执行”，但语法结构和适用场景不同，核心差异在于“初始化、条件判断、增量更新”的位置。</p>
+<h5 id="（1）for"><a href="#（1）for" class="headerlink" title="（1）for"></a>（1）for</h5><p><code>for</code>循环将“初始化、条件判断、增量更新”集中在一行，结构清晰，适合“已知循环次数”的场景（如遍历数组、固定次数迭代）。</p>
+<h6 id="核心语法："><a href="#核心语法：" class="headerlink" title="核心语法："></a>核心语法：</h6><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (初始化表达式; 条件表达式; 增量表达式) &#123;</span><br><span class="line">    循环体;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>执行流程</strong>：</p>
+<ol>
+<li>执行1次初始化表达式（如<code>int i=0</code>）；</li>
+<li>判断条件表达式：为真则执行循环体，为假则退出循环；</li>
+<li>执行增量表达式（如<code>i++</code>）；</li>
+<li>回到步骤2，重复判断。</li>
+</ol>
+<h6 id="灵活用法拆解："><a href="#灵活用法拆解：" class="headerlink" title="灵活用法拆解："></a>灵活用法拆解：</h6><p>① 基础循环（递增、递减、步长非1）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 1. 递增循环（1-10）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;1-10的数字: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">10</span>; i++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, i);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 2. 递减循环（10-1）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;10-1的数字: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">10</span>; i &gt;= <span class="number">1</span>; i--) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, i);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 3. 步长非1（1-10的奇数，步长=2）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;1-10的奇数: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">10</span>; i += <span class="number">2</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, i);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>② 多循环变量（同步控制两个变量，利用逗号表达式）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 同时递增i、递减j</span></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>, j = <span class="number">10</span>; i &lt; j; i++, j--) &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;(%d, %d) &quot;</span>, i, j); <span class="comment">// 输出：(0,10) (1,9) (2,8) (3,7) (4,6)</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>③ 省略表达式（灵活适配不同场景）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 1. 完全省略（无限循环，需用break退出）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;1. 完全省略表达式: &quot;</span>);</span><br><span class="line">    <span class="type">int</span> count = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (;;) &#123; <span class="comment">// 初始化、条件、增量都省略</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, count++);</span><br><span class="line">        <span class="keyword">if</span> (count &gt;= <span class="number">5</span>) <span class="keyword">break</span>; <span class="comment">// 必须手动退出</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 2. 省略初始化（初始化在循环外）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;2. 省略初始化表达式: &quot;</span>);</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (; i &lt; <span class="number">3</span>; i++) &#123; <span class="comment">// 省略初始化</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;i=%d &quot;</span>, i);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 3. 省略条件表达式（无限循环，靠break退出）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;3. 省略条件表达式: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; ; j++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;j=%d &quot;</span>, j);</span><br><span class="line">        <span class="keyword">if</span> (j &gt;= <span class="number">2</span>) <span class="keyword">break</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 4. 省略增量表达式（增量在循环体内）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;4. 省略增量表达式: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> k = <span class="number">0</span>; k &lt; <span class="number">3</span>; ) &#123; <span class="comment">// 省略增量</span></span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;k=%d &quot;</span>, k);</span><br><span class="line">        k++; <span class="comment">// 增量在循环体内</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>注意</strong>：省略表达式时，<code>;</code>不能省略</p>
+<h5 id="（2）while"><a href="#（2）while" class="headerlink" title="（2）while"></a>（2）while</h5><p><code>while</code>循环将“条件判断”放在循环开头，语法简洁，适合“未知循环次数，仅知道终止条件”的场景（如用户输入控制、文件读取）。</p>
+<h6 id="核心语法：-1"><a href="#核心语法：-1" class="headerlink" title="核心语法："></a>核心语法：</h6><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">while</span> (条件表达式) &#123;</span><br><span class="line">    循环体;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>执行流程</strong>：先判断条件，为真则执行循环体，否则直接退出（可能一次都不执行）。</p>
+<p>① 基本循环（1-5）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> i = <span class="number">1</span>;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;1-5的数字: &quot;</span>);</span><br><span class="line">    <span class="keyword">while</span> (i &lt;= <span class="number">5</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, i);</span><br><span class="line">        i++; <span class="comment">// 增量更新必须写在循环体内，否则会无限循环</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>② 用户输入控制循环（输入0结束）：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> number, sum = <span class="number">0</span>;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请输入数字(输入0结束): &quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;number);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 条件：number != 0（输入0时退出）</span></span><br><span class="line">    <span class="keyword">while</span> (number != <span class="number">0</span>) &#123;</span><br><span class="line">        sum += number;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;当前总和: %d\n&quot;</span>, sum);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;请输入数字(输入0结束): &quot;</span>);</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;number);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;最终总和: %d\n&quot;</span>, sum);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>避坑点</strong>：循环体内必须有“改变条件的语句”（如<code>number = 0</code>或<code>i++</code>），否则会陷入无限循环。</p>
+<h5 id="（3）do-while-至少执行一次"><a href="#（3）do-while-至少执行一次" class="headerlink" title="（3）do-while 至少执行一次"></a>（3）do-while 至少执行一次</h5><p><code>do-while</code>循环将“条件判断”放在循环末尾，无论条件是否为真，循环体<strong>至少执行一次</strong>，适合“必须先执行一次”的场景（如菜单交互、密码输入验证）。</p>
+<h6 id="核心语法：-2"><a href="#核心语法：-2" class="headerlink" title="核心语法："></a>核心语法：</h6><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">do</span> &#123;</span><br><span class="line">    循环体;</span><br><span class="line">&#125; <span class="keyword">while</span> (条件表达式);</span><br></pre></td></tr></table></figure>
+<p><strong>执行流程</strong>：先执行循环体，再判断条件，为真则继续循环，否则退出。</p>
+<h6 id="菜单交互（必须显示一次菜单）"><a href="#菜单交互（必须显示一次菜单）" class="headerlink" title="菜单交互（必须显示一次菜单）"></a>菜单交互（必须显示一次菜单）</h6><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">int</span> choice;</span><br><span class="line">    <span class="comment">// 先显示菜单，再判断是否退出</span></span><br><span class="line">    <span class="keyword">do</span> &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;\n=== 菜单 ===\n&quot;</span>);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;1. 开始游戏\n&quot;</span>);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;2. 设置\n&quot;</span>);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;3. 退出\n&quot;</span>);</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;请选择: &quot;</span>);</span><br><span class="line">        <span class="built_in">scanf</span>(<span class="string">&quot;%d&quot;</span>, &amp;choice);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">switch</span> (choice) &#123;</span><br><span class="line">            <span class="keyword">case</span> <span class="number">1</span>: <span class="built_in">printf</span>(<span class="string">&quot;游戏开始!\n&quot;</span>); <span class="keyword">break</span>;</span><br><span class="line">            <span class="keyword">case</span> <span class="number">2</span>: <span class="built_in">printf</span>(<span class="string">&quot;进入设置\n&quot;</span>); <span class="keyword">break</span>;</span><br><span class="line">            <span class="keyword">case</span> <span class="number">3</span>: <span class="built_in">printf</span>(<span class="string">&quot;退出程序\n&quot;</span>); <span class="keyword">break</span>;</span><br><span class="line">            <span class="keyword">default</span>: <span class="built_in">printf</span>(<span class="string">&quot;无效选择，请重新输入!\n&quot;</span>); <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">while</span> (choice != <span class="number">3</span>); <span class="comment">// 选择3时退出</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>关键差异</strong>：若用<code>while</code>实现，首次菜单需要手动写一次，而<code>do-while</code>直接简化代码。</p>
+<h4 id="2-2-循环控制语句：break、continue、-goto"><a href="#2-2-循环控制语句：break、continue、-goto" class="headerlink" title="2.2 循环控制语句：break、continue、 goto"></a>2.2 循环控制语句：break、continue、 goto</h4><p>循环控制语句用于改变循环的默认执行流程，灵活运用可让循环更高效。</p>
+<h5 id="（1）break：终止当前循环"><a href="#（1）break：终止当前循环" class="headerlink" title="（1）break：终止当前循环"></a>（1）break：终止当前循环</h5><ul>
+<li>作用：立即退出<strong>当前层</strong>循环（嵌套循环中不影响外层）；</li>
+<li>适用场景：找到目标值后退出、满足异常条件时退出。</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 示例1：找到第一个能被7整除的数</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;找到第一个能被7整除的数: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">100</span>; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (i % <span class="number">7</span> == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;%d\n&quot;</span>, i); <span class="comment">// 输出：7</span></span><br><span class="line">            <span class="keyword">break</span>; <span class="comment">// 找到后立即退出循环</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 示例2：嵌套循环中，break只退出内层</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n嵌套循环中的break:\n&quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">3</span>; i++) &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">1</span>; j &lt;= <span class="number">3</span>; j++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (i * j &gt; <span class="number">4</span>) &#123;</span><br><span class="line">                <span class="built_in">printf</span>(<span class="string">&quot;i=%d, j=%d时break（退出内层）\n&quot;</span>, i, j);</span><br><span class="line">                <span class="keyword">break</span>; <span class="comment">// 仅退出内层循环，外层继续执行</span></span><br><span class="line">            &#125;</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;i=%d, j=%d\n&quot;</span>, i, j);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h5 id="（2）continue：跳过本次循环"><a href="#（2）continue：跳过本次循环" class="headerlink" title="（2）continue：跳过本次循环"></a>（2）continue：跳过本次循环</h5><ul>
+<li>作用：跳过循环体中<code>continue</code>后的代码，直接进入<strong>下一次循环</strong>（不终止循环）；</li>
+<li>适用场景：跳过特定条件的处理（如跳过奇数、跳过零值）。</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="comment">// 示例1：输出1-10的偶数（跳过奇数）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;1-10的偶数: &quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">10</span>; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (i % <span class="number">2</span> != <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">continue</span>; <span class="comment">// 跳过奇数，直接进入下一次循环</span></span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, i); <span class="comment">// 仅偶数会执行此句</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 示例2：处理非零数字（跳过零值）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;处理非零数字（翻倍输出）: &quot;</span>);</span><br><span class="line">    <span class="type">int</span> numbers[] = &#123;<span class="number">1</span>, <span class="number">0</span>, <span class="number">3</span>, <span class="number">0</span>, <span class="number">5</span>&#125;;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++) &#123;</span><br><span class="line">        <span class="keyword">if</span> (numbers[i] == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">continue</span>; <span class="comment">// 跳过0，不处理</span></span><br><span class="line">        &#125;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;%d &quot;</span>, numbers[i] * <span class="number">2</span>); <span class="comment">// 输出：2 6 10</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h5 id="（3）goto：无条件跳转（谨慎使用）"><a href="#（3）goto：无条件跳转（谨慎使用）" class="headerlink" title="（3）goto：无条件跳转（谨慎使用）"></a>（3）goto：无条件跳转（谨慎使用）</h5><ul>
+<li>作用：无条件跳转到代码中指定的“标签”（标签格式：<code>标签名:</code>）；</li>
+<li>适用场景：多层循环快速退出、错误处理（替代多层break）；</li>
+<li>注意：滥用<code>goto</code>会导致代码逻辑混乱（“面条代码”），仅在必要时使用。</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;=== goto语句（错误处理示例） ===\n&quot;</span>);</span><br><span class="line">    <span class="type">int</span> a, b;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;请输入两个非零整数: &quot;</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">&quot;%d %d&quot;</span>, &amp;a, &amp;b);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 错误处理：若有一个为0，跳转到错误处理标签</span></span><br><span class="line">    <span class="keyword">if</span> (a == <span class="number">0</span> || b == <span class="number">0</span>) &#123;</span><br><span class="line">        <span class="keyword">goto</span> error_handler; <span class="comment">// 跳转至error_handler标签</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 正常逻辑：计算除法</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%d / %d = %.2f\n&quot;</span>, a, b, (<span class="type">double</span>)a / b);</span><br><span class="line">    <span class="keyword">goto</span> end; <span class="comment">// 跳过错误处理，直接到程序结束</span></span><br><span class="line"></span><br><span class="line">error_handler: <span class="comment">// 标签（必须单独一行，后跟冒号）</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;错误:除数不能为零!\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">end: <span class="comment">// 程序结束标签</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;程序结束\n&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="三、总结"><a href="#三、总结" class="headerlink" title="三、总结"></a>三、总结</h3><h4 id="1-选择结构技巧"><a href="#1-选择结构技巧" class="headerlink" title="1. 选择结构技巧"></a>1. 选择结构技巧</h4><ul>
+<li>范围判断用<code>if-else if</code>，固定值匹配用<code>switch-case</code>（效率更高）；</li>
+<li><code>switch-case</code>中，每个<code>case</code>后必加<code>break</code>，避免无意穿透；</li>
+<li>嵌套<code>if</code>不超过3层（否则代码可读性差，可拆分为函数）。</li>
+</ul>
+<h4 id="2-循环结构技巧"><a href="#2-循环结构技巧" class="headerlink" title="2. 循环结构技巧"></a>2. 循环结构技巧</h4><ul>
+<li>已知循环次数用<code>for</code>，未知次数用<code>while</code>，必须执行一次用<code>do-while</code>；</li>
+<li>循环体内必须有“改变条件的语句”，避免无限循环；</li>
+<li>多层循环中，用<code>break</code>退出内层，<code>goto</code>（谨慎使用）退出多层；</li>
+<li>遍历数组时，用<code>for (int i = 0; i &lt; len; i++)</code>（结构化清晰）。</li>
+</ul>
+<h4 id="3-注意事项"><a href="#3-注意事项" class="headerlink" title="3. 注意事项"></a>3. 注意事项</h4><ul>
+<li>条件表达式中，避免用<code>=</code>（赋值）代替<code>==</code>（等于）；</li>
+<li><code>scanf</code>读取字符时，注意吸收前一个输入的回车符（加空格<code>%c</code>）；</li>
+<li>循环控制语句（<code>break</code>&#x2F;<code>continue</code>）仅影响当前层循环；</li>
+<li>处理数值计算时，先判断边界条件（如除零、数组越界）。</li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2025/11/29/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%EF%BC%9A%E8%AF%AD%E5%8F%A5%E2%80%94%E2%80%94%E9%80%89%E6%8B%A9%E7%BB%93%E6%9E%84%E4%B8%8E%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84/" data-id="cuidx2saIyGy1JtiUlSr4-Juv" data-title="C语言：语句——选择结构与循环结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/C/" rel="tag">C</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2025/11/29/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%EF%BC%9A%E9%80%97%E5%8F%B7%E3%80%81sizeof%20%E4%B8%8E%E6%9C%80%E9%AB%98%E4%BC%98%E5%85%88%E7%BA%A7%E8%BF%90%E7%AE%97%E7%AC%A6/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          C语言：逗号、sizeof与最高优先级运算符
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2025/11/27/My%20IT/C/%E3%80%90C%20%E7%AE%97%E6%95%B0%E3%80%91%E5%85%B3%E7%B3%BB%E5%92%8C%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">【C】算数，关系和逻辑运算符</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

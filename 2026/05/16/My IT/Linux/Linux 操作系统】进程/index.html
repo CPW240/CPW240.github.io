@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Linux 操作系统】进程 | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一、什么是进程？进程 &#x3D; 运行中的程序，是 Linux 系统资源分配与调度的基本单元。 程序：磁盘上的静态指令集合（如乐谱） 进程：加载到内存、被 CPU 执行的动态实例（如演奏） 一个进程的内存构成： 代码段（.text）：可执行指令 数据段（.rodata&#x2F;.data&amp;#x2…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux 操作系统】进程">
+<meta property="og:url" content="https://cpw240.github.io/2026/05/16/My%20IT/Linux/Linux%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%91%E8%BF%9B%E7%A8%8B/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="一、什么是进程？进程 &#x3D; 运行中的程序，是 Linux 系统资源分配与调度的基本单元。 程序：磁盘上的静态指令集合（如乐谱） 进程：加载到内存、被 CPU 执行的动态实例（如演奏） 一个进程的内存构成： 代码段（.text）：可执行指令 数据段（.rodata&#x2F;.data&amp;#x2…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-05-16T06:22:43.000Z">
+<meta property="article:modified_time" content="2027-01-01T01:58:52.265Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="Linux">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/Linux/Linux 操作系统】进程" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/05/16/My%20IT/Linux/Linux%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%91%E8%BF%9B%E7%A8%8B/" class="article-date">
+  <time class="dt-published" datetime="2026-05-16T06:22:43.000Z" itemprop="datePublished">2026-05-16</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/Linux/">Linux</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Linux 操作系统】进程
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h3 id="一、什么是进程？"><a href="#一、什么是进程？" class="headerlink" title="一、什么是进程？"></a>一、什么是进程？</h3><p><strong>进程 &#x3D; 运行中的程序</strong>，是 Linux 系统资源分配与调度的基本单元。</p>
+<ul>
+<li><strong>程序</strong>：磁盘上的静态指令集合（如乐谱）</li>
+<li><strong>进程</strong>：加载到内存、被 CPU 执行的动态实例（如演奏）</li>
+</ul>
+<p>一个进程的内存构成：</p>
+<ul>
+<li>代码段（.text）：可执行指令</li>
+<li>数据段（.rodata&#x2F;.data&#x2F;.bss）：全局 &#x2F; 静态变量</li>
+<li>堆（heap）：malloc&#x2F;new 动态分配</li>
+<li>栈（stack）：局部变量、函数调用</li>
+<li><strong>进程控制块 PCB</strong>：内核描述进程的核心数据结构</li>
+</ul>
+<p><strong>完整进程 &#x3D; 独立虚拟地址空间 + 内核 PCB</strong>。</p>
+<hr>
+<h3 id="二、进程五大核心特征"><a href="#二、进程五大核心特征" class="headerlink" title="二、进程五大核心特征"></a>二、进程五大核心特征</h3><ol>
+<li><strong>动态性</strong>：有生命周期，状态不断变化（最本质特征）</li>
+<li><strong>并发性</strong>：宏观同时运行，单核快速切换，多核真正并行</li>
+<li><strong>独立性</strong>：独立地址空间，相互隔离，崩溃不传染</li>
+<li><strong>异步性</strong>：推进速度不可预知，需同步机制（互斥锁 &#x2F; 信号量）</li>
+<li><strong>结构性</strong>：由 PCB 精准描述，PCB 是进程存在的唯一标志</li>
+</ol>
+<blockquote>
+<p>面试高频：</p>
+<ul>
+<li>单核同一时刻只能跑<strong>1 个</strong>进程</li>
+<li>多核同一时刻能跑<strong>核心数</strong>个进程</li>
+<li>并发：切换模拟同时；并行：多核真同时</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="三、PCB-进程控制块（重中之重）"><a href="#三、PCB-进程控制块（重中之重）" class="headerlink" title="三、PCB 进程控制块（重中之重）"></a>三、PCB 进程控制块（重中之重）</h3><h4 id="1-PCB-是什么？"><a href="#1-PCB-是什么？" class="headerlink" title="1. PCB 是什么？"></a>1. PCB 是什么？</h4><p>PCB（Linux 中为<code>task_struct</code>）是内核管理进程的<strong>档案 &#x2F; 身份证</strong>，创建进程时生成，退出时销毁。</p>
+<h4 id="2-PCB-四大核心信息"><a href="#2-PCB-四大核心信息" class="headerlink" title="2. PCB 四大核心信息"></a>2. PCB 四大核心信息</h4><ol>
+<li><strong>进程标识</strong>：PID、PPID、进程关系</li>
+<li><strong>调度信息</strong>：状态、优先级、调度策略</li>
+<li><strong>处理器上下文</strong>：寄存器、PC&#x2F;IP、栈指针（切换必备）</li>
+<li><strong>控制信息</strong>：内存管理、打开文件、I&#x2F;O、信号、IPC</li>
+</ol>
+<h4 id="3-如何查看进程信息"><a href="#3-如何查看进程信息" class="headerlink" title="3. 如何查看进程信息"></a>3. 如何查看进程信息</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">ps aux          # 查看所有进程</span><br><span class="line">ps -ef | grep 进程名</span><br><span class="line">top -p PID      # 监控指定进程</span><br><span class="line">cat /proc/$$/status  # 当前进程状态</span><br><span class="line">ls /proc/1/fd/      # init进程打开的文件</span><br></pre></td></tr></table></figure>
+<h4 id="4-PCB-组织方式"><a href="#4-PCB-组织方式" class="headerlink" title="4. PCB 组织方式"></a>4. PCB 组织方式</h4><ul>
+<li><strong>链表</strong>：双向循环链表，遍历 &#x2F; 增删高效</li>
+<li><strong>索引 &#x2F; 哈希</strong>：按 PID 快速查找</li>
+</ul>
+<hr>
+<h3 id="四、进程状态与-切换-（三态-五态模型）"><a href="#四、进程状态与-切换-（三态-五态模型）" class="headerlink" title="四、进程状态与 切换 （三态 + 五态模型）"></a>四、进程状态与 切换 （三态 + 五态模型）</h3><h4 id="1-基本三态"><a href="#1-基本三态" class="headerlink" title="1. 基本三态"></a>1. 基本三态</h4><ul>
+<li><strong>运行态</strong>：正在占用 CPU</li>
+<li><strong>就绪态</strong>：资源齐全，等 CPU</li>
+<li><strong>阻塞态</strong>：等 I&#x2F;O&#x2F; 锁 &#x2F; 事件，CPU 空闲也不跑</li>
+</ul>
+<h4 id="2-扩展五态"><a href="#2-扩展五态" class="headerlink" title="2. 扩展五态"></a>2. 扩展五态</h4><ul>
+<li><strong>创建态</strong>：正在分配 PCB、加载程序</li>
+<li><strong>终止态</strong>：进程结束，PCB 等待父进程回收（僵尸态）</li>
+</ul>
+<h4 id="3-状态转换触发条件"><a href="#3-状态转换触发条件" class="headerlink" title="3. 状态转换触发条件"></a>3. 状态转换触发条件</h4><p>表格</p>
+<table>
+<thead>
+<tr>
+<th>转换</th>
+<th>触发事件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>就绪→运行</td>
+<td>调度器选中分配 CPU</td>
+</tr>
+<tr>
+<td>运行→就绪</td>
+<td>时间片到 &#x2F; 高优先级抢占</td>
+</tr>
+<tr>
+<td>运行→阻塞</td>
+<td>等待 I&#x2F;O、申请锁</td>
+</tr>
+<tr>
+<td>阻塞→就绪</td>
+<td>等待事件完成</td>
+</tr>
+<tr>
+<td>运行→终止</td>
+<td>正常退出 &#x2F; 被杀死</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>面试题：为什么区分就绪与阻塞？就绪 &#x3D;<strong>可运行</strong>；阻塞 &#x3D;<strong>不可运行</strong>，分离提升调度效率。</p>
+</blockquote>
+<hr>
+<h3 id="五、进程管理：系统调用与常用-API"><a href="#五、进程管理：系统调用与常用-API" class="headerlink" title="五、进程管理：系统调用与常用 API"></a>五、进程管理：系统调用与常用 API</h3><h4 id="1-进程创建-fork"><a href="#1-进程创建-fork" class="headerlink" title="1. 进程创建 fork ()"></a>1. 进程创建 fork ()</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">pid_t</span> <span class="title">fork</span><span class="params">(<span class="type">void</span>)</span></span>;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>父进程返回子进程 PID（&gt;0）</li>
+<li>子进程返回 0</li>
+<li>失败返回 - 1</li>
+</ul>
+<h4 id="2-进程等待：wait-waitpid"><a href="#2-进程等待：wait-waitpid" class="headerlink" title="2. 进程等待：wait () &#x2F;waitpid ()"></a>2. 进程等待：wait () &#x2F;waitpid ()</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;sys/wait.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">pid_t</span> <span class="title">wait</span><span class="params">(<span class="type">int</span> *wstatus)</span></span>;</span><br><span class="line"><span class="function"><span class="type">pid_t</span> <span class="title">waitpid</span><span class="params">(<span class="type">pid_t</span> pid, <span class="type">int</span> *wstatus, <span class="type">int</span> options)</span></span>;</span><br></pre></td></tr></table></figure>
+<p>作用：<strong>阻塞等待子进程退出、回收资源、避免僵尸、获取退出状态</strong>。</p>
+<ul>
+<li><code>wait()</code>：阻塞等任意子进程</li>
+<li><code>waitpid(-1, NULL, WNOHANG)</code>：非阻塞等待，适合事件循环</li>
+</ul>
+<h4 id="3-进程退出：exit-exit-abort"><a href="#3-进程退出：exit-exit-abort" class="headerlink" title="3. 进程退出：exit () &#x2F;_exit () &#x2F;abort ()"></a>3. 进程退出：exit () &#x2F;_exit () &#x2F;abort ()</h4><ul>
+<li><code>exit()</code>：库函数，刷新缓冲区、执行清理函数，再调用<code>_exit()</code></li>
+<li><code>_exit()</code>：系统调用，立即终止，不清理</li>
+<li><code>abort()</code>：发 SIGABRT，产生 core dump 用于调试</li>
+</ul>
+<blockquote>
+<p>子进程退出推荐用<code>_exit()</code>，避免冲刷父进程缓冲区。</p>
+</blockquote>
+<h4 id="4-进程替换-exec-函数族"><a href="#4-进程替换-exec-函数族" class="headerlink" title="4. 进程替换 exec 函数族"></a>4. 进程替换 exec 函数族</h4><p>execl&#x2F;execlp&#x2F;execle&#x2F;execv&#x2F;execvp&#x2F;execvpe</p>
+<ul>
+<li><strong>不创建新进程，PID 不变</strong></li>
+<li>替换代码段、数据段、堆、栈</li>
+<li>常用于 fork 后执行新程序</li>
+</ul>
+<p>命名规律：</p>
+<ul>
+<li>l：列表传参；v：数组传参</li>
+<li>p：自动搜 PATH；e：自定义环境变量</li>
+</ul>
+<hr>
+<h3 id="六、僵尸进程-孤儿进程（面试必考）"><a href="#六、僵尸进程-孤儿进程（面试必考）" class="headerlink" title="六、僵尸进程 &amp; 孤儿进程（面试必考）"></a>六、僵尸进程 &amp; 孤儿进程（面试必考）</h3><h4 id="1-僵尸进程（Zombie-Z）"><a href="#1-僵尸进程（Zombie-Z）" class="headerlink" title="1. 僵尸进程（Zombie&#x2F;Z）"></a>1. 僵尸进程（Zombie&#x2F;Z）</h4><ul>
+<li>子进程已退出，<strong>父进程未 wait () 回收</strong></li>
+<li>内核保留 PCB，占用 PID，不占 CPU &#x2F; 内存</li>
+<li>大量僵尸会耗尽 PID，无法新建进程</li>
+</ul>
+<p><strong>危害</strong>：占用内核资源、PID 耗尽。<strong>解决</strong>：父进程 wait；捕获 SIGCHLD 异步回收；杀死父进程由 init 托管。</p>
+<h4 id="2-孤儿进程（Orphan）"><a href="#2-孤儿进程（Orphan）" class="headerlink" title="2. 孤儿进程（Orphan）"></a>2. 孤儿进程（Orphan）</h4><ul>
+<li>父进程先退出，子进程仍运行</li>
+<li>被<strong>init 进程 (PID&#x3D;1)</strong> 收养</li>
+<li>正常运行，<strong>无危害</strong></li>
+</ul>
+<h4 id="对比表"><a href="#对比表" class="headerlink" title="对比表"></a>对比表</h4><p>表格</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>孤儿进程</th>
+<th>僵尸进程</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>状态</td>
+<td>存活 S&#x2F;R</td>
+<td>僵尸 Z</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>占正常资源</td>
+<td>只占 PID&#x2F;PCB</td>
+</tr>
+<tr>
+<td>产生</td>
+<td>父先死</td>
+<td>子先死父不回收</td>
+</tr>
+<tr>
+<td>危害</td>
+<td>基本无</td>
+<td>大量有害</td>
+</tr>
+<tr>
+<td>处理</td>
+<td>自动被 init 收养</td>
+<td>父回收 &#x2F; 杀父</td>
+</tr>
+</tbody></table>
+<h2 id="七、进程间通信（IPC）——-管道（Pipe）精讲"><a href="#七、进程间通信（IPC）——-管道（Pipe）精讲" class="headerlink" title="七、进程间通信（IPC）—— 管道（Pipe）精讲"></a>七、进程间通信（IPC）—— 管道（Pipe）精讲</h2><h3 id="1-为什么需要进程通信？"><a href="#1-为什么需要进程通信？" class="headerlink" title="1. 为什么需要进程通信？"></a>1. 为什么需要进程通信？</h3><p>进程拥有<strong>独立虚拟地址空间</strong>，不能直接互相访问内存。要让进程交换数据，必须依靠<strong>内核提供的通信机制</strong>： 数据传输 资源共享  事件通知 进程同步</p>
+<p><strong>Linux 最基础、最常用的 IPC：管道</strong></p>
+<hr>
+<h3 id="2-管道是什么？"><a href="#2-管道是什么？" class="headerlink" title="2. 管道是什么？"></a>2. 管道是什么？</h3><p><strong>管道是内核中的一块缓冲区，以文件描述符形式暴露给进程，实现半双工通信。</strong></p>
+<ul>
+<li><strong>半双工</strong>：数据只能单向流动</li>
+<li><strong>面向字节流</strong>：像读写文件一样 read&#x2F;write</li>
+<li><strong>只能用于有亲缘关系进程</strong>（父子 &#x2F; 兄弟）</li>
+<li><strong>自带同步互斥</strong>：读空阻塞、写满阻塞</li>
+</ul>
+<hr>
+<h3 id="3-管道原理"><a href="#3-管道原理" class="headerlink" title="3. 管道原理"></a>3. 管道原理</h3><ol>
+<li>内核开辟缓冲区</li>
+<li>提供两个文件描述符：<ul>
+<li><code>fd[0]</code>：<strong>读端</strong>           2.  <code>fd[1]</code>：<strong>写端</strong></li>
+</ul>
+</li>
+<li>数据从写端流入，读端流出</li>
+<li>遵循<strong>先进先出 FIFO</strong></li>
+</ol>
+<hr>
+<h3 id="4-pipe-系统调用"><a href="#4-pipe-系统调用" class="headerlink" title="4. pipe () 系统调用"></a>4. pipe () 系统调用</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">pipe</span><span class="params">(<span class="type">int</span> pipefd[<span class="number">2</span>])</span></span>;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>参数：传出两个 fd，<code>pipefd[0]</code> 读，<code>pipefd[1]</code> 写</li>
+<li>返回：成功 0，失败 -1</li>
+</ul>
+<ol>
+<li>父进程调用 <code>pipe()</code> 创建管道</li>
+<li>父进程调用 <code>fork()</code> 创建子进程</li>
+<li>父子各自关闭不用的一端（规定单向流动）</li>
+<li>进行通信</li>
+<li>关闭所有 fd</li>
+</ol>
+<hr>
+<h3 id="5-代码示例：父子进程管道通信"><a href="#5-代码示例：父子进程管道通信" class="headerlink" title="5. 代码示例：父子进程管道通信"></a>5. 代码示例：父子进程管道通信</h3><p>父进程写入，子进程读取。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line">#include &lt;unistd.h&gt;</span><br><span class="line">#include &lt;string.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int fd[2];</span><br><span class="line">    char buf[1024];</span><br><span class="line">    pid_t pid;</span><br><span class="line"></span><br><span class="line">    // 创建管道</span><br><span class="line">    if (pipe(fd) == -1) &#123;</span><br><span class="line">        perror(&quot;pipe&quot;);</span><br><span class="line">        return 1;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    pid = fork();</span><br><span class="line">    if (pid == -1) &#123;</span><br><span class="line">        perror(&quot;fork&quot;);</span><br><span class="line">        return 1;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    if (pid == 0) &#123;</span><br><span class="line">        // 子进程：读，关闭写端</span><br><span class="line">        close(fd[1]);</span><br><span class="line">        int n = read(fd[0], buf, sizeof(buf));</span><br><span class="line">        write(1, buf, n); // 写到标准输出</span><br><span class="line">        close(fd[0]);</span><br><span class="line">        return 0;</span><br><span class="line">    &#125; else &#123;</span><br><span class="line">        // 父进程：写，关闭读端</span><br><span class="line">        close(fd[0]);</span><br><span class="line">        char *msg = &quot;Hello Pipe!\n&quot;;</span><br><span class="line">        write(fd[1], msg, strlen(msg));</span><br><span class="line">        close(fd[1]);</span><br><span class="line">        wait(NULL);</span><br><span class="line">    &#125;</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<hr>
+<h3 id="6-管道读写规则（面试必考）"><a href="#6-管道读写规则（面试必考）" class="headerlink" title="6. 管道读写规则（面试必考）"></a>6. 管道读写规则（面试必考）</h3><ol>
+<li><strong>读端读，管道空</strong>：阻塞等待数据</li>
+<li><strong>写端写，管道满</strong>：阻塞等待空闲</li>
+<li><strong>所有写端关闭</strong>：read 返回 0（读到文件尾）</li>
+<li><strong>所有读端关闭</strong>：write 触发 SIGPIPE，进程默认终止</li>
+</ol>
+<blockquote>
+<p>总结：</p>
+<ul>
+<li>读阻塞：没数据</li>
+<li>写阻塞：没空间</li>
+<li>读端全关：写端会被杀死</li>
+</ul>
+</blockquote>
+<hr>
+<h3 id="7-匿名管道-vs-命名管道"><a href="#7-匿名管道-vs-命名管道" class="headerlink" title="7. 匿名管道 vs 命名管道"></a>7. 匿名管道 vs 命名管道</h3><p>表格</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>匿名管道 pipe</th>
+<th>命名管道 fifo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>亲缘关系</td>
+<td>必须父子 &#x2F; 兄弟</td>
+<td>任意无亲缘进程</td>
+</tr>
+<tr>
+<td>文件系统</td>
+<td>无实体文件</td>
+<td>有设备文件</td>
+</tr>
+<tr>
+<td>使用</td>
+<td>pipe()</td>
+<td>mkfifo()</td>
+</tr>
+<tr>
+<td>场景</td>
+<td>亲缘进程通信</td>
+<td>任意进程通信</td>
+</tr>
+</tbody></table>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2026/05/16/My%20IT/Linux/Linux%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E3%80%91%E8%BF%9B%E7%A8%8B/" data-id="cuidK3GrndfOuPnnAR3Iqh9yN" data-title="Linux 操作系统】进程" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          Linux 文本编辑器 Vim
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/05/01/My%20IT/Linux/%E3%80%90Linux%20%E5%9F%BA%E7%A1%80%20IO%E3%80%91%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C%E3%80%81%E6%96%87%E4%BB%B6%E6%8F%8F%E8%BF%B0%E7%AC%A6%E3%80%81%E9%87%8D%E5%AE%9A%E5%90%91/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">【Linux 基础 IO】文件操作、文件描述符、重定向</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

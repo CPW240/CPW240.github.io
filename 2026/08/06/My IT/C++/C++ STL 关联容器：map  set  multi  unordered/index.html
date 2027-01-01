@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>C++ STL 关联容器：map / set / multi / unordered | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="在 C++ 标准模板库（STL）中，map 和 set 是两大核心关联容器。而 multi、unordered 前缀，决定了容器在键唯一性、有序性、底层结构、时间复杂度上的核心差异。 1. 核心分类与底层原理C++ 标准仅规定：有序关联容器需为平衡二叉搜索树、复杂度 O(logN)、双向迭代器。主流…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="C++ STL 关联容器：map &#x2F; set &#x2F; multi &#x2F; unordered">
+<meta property="og:url" content="https://cpw240.github.io/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="在 C++ 标准模板库（STL）中，map 和 set 是两大核心关联容器。而 multi、unordered 前缀，决定了容器在键唯一性、有序性、底层结构、时间复杂度上的核心差异。 1. 核心分类与底层原理C++ 标准仅规定：有序关联容器需为平衡二叉搜索树、复杂度 O(logN)、双向迭代器。主流…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-08-06T08:04:51.000Z">
+<meta property="article:modified_time" content="2027-01-01T02:04:36.535Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="C++">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/C++/C++ STL 关联容器：map  set  multi  unordered" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/" class="article-date">
+  <time class="dt-published" datetime="2026-08-06T08:04:51.000Z" itemprop="datePublished">2026-08-06</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/cpp/">C++</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      C++ STL 关联容器：map / set / multi / unordered
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>在 C++ 标准模板库（STL）中，<code>map</code> 和 <code>set</code> 是两大核心关联容器。而 <code>multi</code>、<code>unordered</code> 前缀，决定了容器在<strong>键唯一性、有序性、底层结构、时间复杂度</strong>上的核心差异。</p>
+<hr>
+<h2 id="1-核心分类与底层原理"><a href="#1-核心分类与底层原理" class="headerlink" title="1. 核心分类与底层原理"></a>1. 核心分类与底层原理</h2><p>C++ 标准仅规定：有序关联容器需为<strong>平衡二叉搜索树</strong>、复杂度 O(logN)、双向迭代器。主流编译器（GCC &#x2F; MSVC &#x2F; Clang）<strong>默认采用红黑树实现</strong>；无序容器统一基于哈希表实现。</p>
+<table>
+<thead>
+<tr>
+<th>容器名称</th>
+<th>底层数据结构</th>
+<th>键是否有序</th>
+<th>键是否唯一</th>
+<th>核心特性说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>set</code></strong></td>
+<td>红黑树（平衡BST）</td>
+<td>自动升序</td>
+<td>唯一</td>
+<td>仅存储键，无映射值，用于去重、存在性判断</td>
+</tr>
+<tr>
+<td><strong><code>map</code></strong></td>
+<td>红黑树（平衡BST）</td>
+<td>按Key自动升序</td>
+<td>唯一</td>
+<td>键值对存储，Key唯一，通过键检索值</td>
+</tr>
+<tr>
+<td><strong><code>multiset</code></strong></td>
+<td>红黑树（平衡BST）</td>
+<td>自动升序</td>
+<td>不唯一</td>
+<td>允许重复键的有序集合</td>
+</tr>
+<tr>
+<td><strong><code>multimap</code></strong></td>
+<td>红黑树（平衡BST）</td>
+<td>按Key自动升序</td>
+<td>不唯一</td>
+<td>允许重复键的有序键值对容器</td>
+</tr>
+<tr>
+<td><strong><code>unordered_set</code></strong></td>
+<td>哈希表</td>
+<td>无序（哈希顺序）</td>
+<td>唯一</td>
+<td>平均 O(1) 查找，无排序开销</td>
+</tr>
+<tr>
+<td><strong><code>unordered_map</code></strong></td>
+<td>哈希表</td>
+<td>无序（哈希顺序）</td>
+<td>唯一</td>
+<td>高频词频统计、快速键值检索场景首选</td>
+</tr>
+<tr>
+<td><strong><code>unordered_multiset</code></strong></td>
+<td>哈希表</td>
+<td>无序（哈希顺序）</td>
+<td>不唯一</td>
+<td>哈希存储 + 允许元素重复</td>
+</tr>
+<tr>
+<td><strong><code>unordered_multimap</code></strong></td>
+<td>哈希表</td>
+<td>无序（哈希顺序）</td>
+<td>不唯一</td>
+<td>哈希存储 + 允许键重复映射</td>
+</tr>
+</tbody></table>
+<h3 id="复杂度核心总结"><a href="#复杂度核心总结" class="headerlink" title="复杂度核心总结"></a>复杂度核心总结</h3><ul>
+<li><p><strong>有序容器（红黑树系列）</strong>：插入&#x2F;查找&#x2F;删除 <strong>稳定 O(logN)</strong>，无性能退化，支持有序遍历、范围查询</p>
+</li>
+<li><p><strong>无序容器（哈希系列）</strong>：平均 <strong>O(1)</strong>，<strong>哈希冲突极端场景最坏 O(N)</strong>，存在 rehash 性能抖动</p>
+</li>
+</ul>
+<hr>
+<h2 id="2-核心区别：map-vs-set"><a href="#2-核心区别：map-vs-set" class="headerlink" title="2. 核心区别：map vs set"></a>2. 核心区别：map vs set</h2><ul>
+<li><p><strong><code>set</code></strong>：纯键容器，仅存储元素本身，核心用途是<strong>去重、判断元素是否存在</strong>。示例：<code>set&lt;int&gt; s;</code></p>
+</li>
+<li><p><strong><code>map</code></strong>：键值对容器（Key-Value），核心用途是<strong>通过唯一键映射、检索对应数值</strong>。示例：<code>map&lt;string, int&gt; m;</code></p>
+</li>
+</ul>
+<hr>
+<h2 id="3-通用核心-API-方法速查"><a href="#3-通用核心-API-方法速查" class="headerlink" title="3. 通用核心 API 方法速查"></a>3. 通用核心 API 方法速查</h2><p>八大关联容器大部分接口通用，但 <code>multi</code> 系列、<code>unordered</code> 系列存在大量语法与能力差异，以下做精准区分。</p>
+<h3 id="3-1-插入元素"><a href="#3-1-插入元素" class="headerlink" title="3.1 插入元素"></a>3.1 插入元素</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用详解</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>insert(val)</code></td>
+<td>插入元素&#x2F;键值对；唯一容器返回 <code>pair&lt;iterator, bool&gt;</code>，bool 标记是否插入成功；multi 系列仅返回迭代器</td>
+<td>全部容器</td>
+</tr>
+<tr>
+<td><code>emplace(args)</code></td>
+<td>原地构造元素，避免临时对象拷贝，多数场景优于 insert；非绝对最优，已有对象时移动 insert 效率持平</td>
+<td>全部容器</td>
+</tr>
+<tr>
+<td><code>m[key] = value</code></td>
+<td>下标赋值，key 不存在则<strong>隐式插入默认值</strong></td>
+<td>仅 <code>map</code> &#x2F; <code>unordered_map</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>关键禁忌</strong>：<code>multimap</code>、<code>unordered_multimap</code><strong>不支持 []、不支持 at()</strong>，键不唯一，无法定位唯一映射值，编译直接报错。</p>
+</blockquote>
+<h3 id="3-2-查找与访问"><a href="#3-2-查找与访问" class="headerlink" title="3.2 查找与访问"></a>3.2 查找与访问</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用详解</th>
+<th>返回值</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>find(key)</code></td>
+<td>按键查找，命中返回对应迭代器，未命中返回<code>end()</code></td>
+<td>迭代器</td>
+<td>全部容器</td>
+</tr>
+<tr>
+<td><code>count(key)</code></td>
+<td>统计对应 key 元素数量；唯一容器返回 0&#x2F;1，multi 容器返回真实重复个数</td>
+<td>size_t</td>
+<td>全部容器</td>
+</tr>
+<tr>
+<td><code>contains(key)</code></td>
+<td>判断 key 是否存在，语义简洁直观</td>
+<td>bool</td>
+<td>C++20 及以上，全部容器</td>
+</tr>
+<tr>
+<td><code>at(key)</code></td>
+<td>安全访问键值，key 不存在直接抛异常，不会插入元素</td>
+<td>值引用</td>
+<td>仅 <code>map</code> &#x2F; <code>unordered_map</code></td>
+</tr>
+<tr>
+<td><code>m[key]</code></td>
+<td>读写通用，读取不存在 key 会<strong>隐式插入默认键值对</strong></td>
+<td>值引用</td>
+<td>仅 <code>map</code> &#x2F; <code>unordered_map</code></td>
+</tr>
+</tbody></table>
+<h3 id="3-3-删除元素"><a href="#3-3-删除元素" class="headerlink" title="3.3 删除元素"></a>3.3 删除元素</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用详解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>erase(key)</code></td>
+<td>删除<strong>所有</strong>匹配该 key 的元素，返回删除元素个数；multi 容器会清空全部重复 key</td>
+</tr>
+<tr>
+<td><code>erase(iter)</code></td>
+<td>删除迭代器指向的<strong>单个元素</strong>，无返回值，效率更高</td>
+</tr>
+<tr>
+<td><code>erase(first, last)</code></td>
+<td>删除迭代器区间 <code>[first, last)</code> 内所有元素</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空容器所有元素，size 置 0</td>
+</tr>
+</tbody></table>
+<h3 id="3-4-大小与容量"><a href="#3-4-大小与容量" class="headerlink" title="3.4 大小与容量"></a>3.4 大小与容量</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>empty()</code></td>
+<td>判断容器是否为空，返回布尔值</td>
+</tr>
+<tr>
+<td><code>size()</code></td>
+<td>返回元素总数，multi 容器会统计所有重复元素</td>
+</tr>
+<tr>
+<td><code>max_size()</code></td>
+<td>返回理论最大容纳元素数，工程开发极少使用</td>
+</tr>
+</tbody></table>
+<h3 id="3-5-迭代器与遍历（重点修正）"><a href="#3-5-迭代器与遍历（重点修正）" class="headerlink" title="3.5 迭代器与遍历（重点修正）"></a>3.5 迭代器与遍历（重点修正）</h3><p>迭代器能力是高频易错点，两类容器严格区分：</p>
+<ul>
+<li><p><strong>有序红黑树容器</strong>（set&#x2F;map&#x2F;multiset&#x2F;multimap）：<strong>双向迭代器</strong>，支持 <code>++it / --it</code>，拥有 <code>rbegin()/rend()</code> 反向迭代器；<strong>不支持随机访问（it+n）</strong></p>
+</li>
+<li><p><strong>无序哈希容器</strong>（unordered_ 全系）：<strong>前向迭代器</strong>，仅支持 <code>++it</code>，<strong>无反向迭代器 rbegin&#x2F;rend</strong>（编译报错）</p>
+</li>
+</ul>
+<h3 id="3-6-边界查询（仅有序容器专属）"><a href="#3-6-边界查询（仅有序容器专属）" class="headerlink" title="3.6 边界查询（仅有序容器专属）"></a>3.6 边界查询（仅有序容器专属）</h3><p><strong>unordered 系列容器无以下接口</strong>，无序容器不维护键顺序，无法进行范围查找。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lower_bound(key)</code></td>
+<td>返回第一个 <strong>≥ key</strong> 的元素迭代器</td>
+</tr>
+<tr>
+<td><code>upper_bound(key)</code></td>
+<td>返回第一个 <strong>&gt; key</strong> 的元素迭代器</td>
+</tr>
+<tr>
+<td><code>equal_range(key)</code></td>
+<td>返回 <code>[lower_bound, upper_bound)</code> 区间迭代器对；map 区间长度为1，multimap 可获取全部重复键元素</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="4-实战-amp-面试选型指南"><a href="#4-实战-amp-面试选型指南" class="headerlink" title="4. 实战 &amp;amp; 面试选型指南"></a>4. 实战 &amp;amp; 面试选型指南</h2><ol>
+<li><p><strong>需要有序遍历、范围查询、排序输出</strong> → 优先 <code>set</code> &#x2F; <code>map</code>（稳定 O(logN)）</p>
+</li>
+<li><p><strong>需要存储重复键&#x2F;重复元素</strong> → 优先 <code>multiset</code> &#x2F; <code>multimap</code></p>
+</li>
+<li><p><strong>追求极致查找速度，不关心顺序</strong> → 优先 <code>unordered_set</code> &#x2F; <code>unordered_map</code></p>
+</li>
+<li><p><strong>重复键 + 高速查找</strong> → 优先 <code>unordered_multiset</code> &#x2F; <code>unordered_multimap</code></p>
+</li>
+</ol>
+<h3 id="面试高频标准答案"><a href="#面试高频标准答案" class="headerlink" title="面试高频标准答案"></a>面试高频标准答案</h3><ul>
+<li><p>单词词频统计、KV快速检索：<strong>unordered_map</strong></p>
+</li>
+<li><p>有序去重、成员唯一性校验：<strong>set</strong></p>
+</li>
+<li><p>一对多有序映射、重复键业务场景：<strong>multimap</strong></p>
+</li>
+</ul>
+<hr>
+<h2 id="5-极简记忆口诀"><a href="#5-极简记忆口诀" class="headerlink" title="5. 极简记忆口诀"></a>5. 极简记忆口诀</h2><p><strong>Set 单身存键，Map 成对存值；<br>Multi 允许重复，Unordered 放弃排序；<br>有序红黑 O(logN)，无序哈希 O(1)；<br>下标操作独属 map，多值版本请用 insert。</strong></p>
+<hr>
+<h2 id="6-高频踩坑点-补充知识点（重点必看）"><a href="#6-高频踩坑点-补充知识点（重点必看）" class="headerlink" title="6. 高频踩坑点 &amp; 补充知识点（重点必看）"></a>6. 高频踩坑点 &amp; 补充知识点（重点必看）</h2><h3 id="6-1-map-下标-致命陷阱"><a href="#6-1-map-下标-致命陷阱" class="headerlink" title="6.1 map 下标 [] 致命陷阱"></a>6.1 map 下标 [] 致命陷阱</h3><p><code>m[key]</code><strong>禁止用于纯读取场景</strong>：若 key 不存在，会<strong>自动插入默认键值对</strong>，悄悄改变容器 size，引发隐性 Bug。</p>
+<p>✅ 正确规范：</p>
+<ul>
+<li><p>只读查询：优先 <code>find()</code> 或 <code>at()</code></p>
+</li>
+<li><p>写入赋值：使用<code>m[key] = val</code></p>
+</li>
+</ul>
+<h3 id="6-2-insert-返回值精准区分"><a href="#6-2-insert-返回值精准区分" class="headerlink" title="6.2 insert 返回值精准区分"></a>6.2 insert 返回值精准区分</h3><ul>
+<li><p><strong>唯一容器</strong>（set&#x2F;map&#x2F;unordered_set&#x2F;unordered_map）：insert 返回 <code>pair&lt;iterator, bool&gt;</code>，bool 标识是否插入成功（键已存在则失败）</p>
+</li>
+<li><p><strong>multi 系列容器</strong>：insert 仅返回迭代器，<strong>无 bool 返回值</strong>，永远插入成功（允许重复）</p>
+</li>
+</ul>
+<h3 id="6-3-multi-容器查找与删除坑点"><a href="#6-3-multi-容器查找与删除坑点" class="headerlink" title="6.3 multi 容器查找与删除坑点"></a>6.3 multi 容器查找与删除坑点</h3><ul>
+<li><p><code>find(key)</code>：仅返回<strong>任意一个</strong>匹配 key 的迭代器，不一定是第一个</p>
+</li>
+<li><p>批量获取重复键：必须用 <code>equal_range()</code> 获取完整区间</p>
+</li>
+<li><p><code>erase(key)</code>：删除全部同 key 元素；<code>erase(iter)</code>：仅删除单个元素</p>
+</li>
+</ul>
+<h3 id="6-4-自定义结构体作为-Key-的规则"><a href="#6-4-自定义结构体作为-Key-的规则" class="headerlink" title="6.4 自定义结构体作为 Key 的规则"></a>6.4 自定义结构体作为 Key 的规则</h3><p>自定义类型作为键，默认无法直接编译，需适配对应规则：</p>
+<ul>
+<li><p><strong>有序容器（set&#x2F;map）</strong>：需实现<strong>严格弱序</strong>，默认重载 <code>operator&lt;</code>，或自定义比较器</p>
+</li>
+<li><p><strong>无序容器（unordered_）</strong>：需自定义<strong>哈希函数</strong> + 重载<code>operator==</code>，标准库无默认哈希实现</p>
+</li>
+</ul>
+<h3 id="6-5-无序容器性能优化与坑点"><a href="#6-5-无序容器性能优化与坑点" class="headerlink" title="6.5 无序容器性能优化与坑点"></a>6.5 无序容器性能优化与坑点</h3><ul>
+<li><p>哈希冲突过多时，复杂度从 O(1) 退化至 O(N)</p>
+</li>
+<li><p>容器扩容会触发 <strong>rehash 重哈希</strong>，产生性能抖动</p>
+</li>
+<li><p>优化方案：提前使用 <code>reserve(n)</code> 预分配桶数量，减少扩容次数</p>
+</li>
+</ul>
+<h3 id="6-6-C-版本兼容性提醒"><a href="#6-6-C-版本兼容性提醒" class="headerlink" title="6.6 C++ 版本兼容性提醒"></a>6.6 C++ 版本兼容性提醒</h3><p><code>contains()</code> 是 <strong>C++20 新增接口</strong>，C++11&#x2F;14&#x2F;17 老旧项目不兼容。<br>兼容写法：<code>if (c.find(key) != c.end())</code></p>
+<h3 id="6-7-容器-swap-特性"><a href="#6-7-容器-swap-特性" class="headerlink" title="6.7 容器 swap 特性"></a>6.7 容器 swap 特性</h3><p>所有 STL 关联容器的 <code>swap()</code> 操作均为 <strong>O(1) 复杂度</strong>，仅交换内部指针与句柄，不拷贝任何元素，性能极高。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/" data-id="cuid2Qkk-Lx6743tfSLHu9CGx" data-title="C++ STL 关联容器：map / set / multi / unordered" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          推导 STM32 主频(168MHz)
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">Linux 文本编辑器 Vim</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

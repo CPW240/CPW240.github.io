@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>【C】算数，关系和逻辑运算符 | CPW240 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一、算数运算符 自增和自减运算符 需要注意的是，同为自增（自减理同）运算符，前缀++可作为等式左值而后缀不可，因为其在CPU的实现不同，所返回的值不同 值得一提的是，C++中与C对于自增（减）运算符有不同的机制 在c++中，后缀运算的变量不可以作为左值 而前缀是可以的，会将右值赋值给变量 然而在c中…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【C】算数，关系和逻辑运算符">
+<meta property="og:url" content="https://cpw240.github.io/2025/11/27/My%20IT/C/%E3%80%90C%20%E7%AE%97%E6%95%B0%E3%80%91%E5%85%B3%E7%B3%BB%E5%92%8C%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/index.html">
+<meta property="og:site_name" content="CPW240 的博客">
+<meta property="og:description" content="一、算数运算符 自增和自减运算符 需要注意的是，同为自增（自减理同）运算符，前缀++可作为等式左值而后缀不可，因为其在CPU的实现不同，所返回的值不同 值得一提的是，C++中与C对于自增（减）运算符有不同的机制 在c++中，后缀运算的变量不可以作为左值 而前缀是可以的，会将右值赋值给变量 然而在c中…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/28e0bd9f3d3c4ba28af079d0dbad1738.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/235605a54a3744119ccb018af38ec0a7.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/4b35babcaf6d44fcb4693edeed1e7576.png">
+<meta property="og:image" content="https://i-blog.csdnimg.cn/direct/95542238523b488dac89b35eb71cb9d3.png">
+<meta property="article:published_time" content="2025-11-27T11:28:14.000Z">
+<meta property="article:modified_time" content="2027-01-01T01:58:52.280Z">
+<meta property="article:author" content="CPW240">
+<meta property="article:tag" content="C">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i-blog.csdnimg.cn/direct/28e0bd9f3d3c4ba28af079d0dbad1738.png">
+  
+    <link rel="alternate" href="/atom.xml" title="CPW240 的博客" type="application/atom+xml">
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">CPW240 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">C / C++ / Linux / Qt / 嵌入式 / 数据结构与算法 学习笔记</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">首页</a>
+        
+          <a class="main-nav-link" href="/archives">归档</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          
+            <a class="nav-icon" target="_blank" rel="noopener" href="https://github.com/CPW240"><span class="fa fa-github"></span></a>
+          
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://cpw240.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-My IT/C/【C 算数】关系和逻辑运算符" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2025/11/27/My%20IT/C/%E3%80%90C%20%E7%AE%97%E6%95%B0%E3%80%91%E5%85%B3%E7%B3%BB%E5%92%8C%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" class="article-date">
+  <time class="dt-published" datetime="2025-11-27T11:28:14.000Z" itemprop="datePublished">2025-11-27</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/My-IT/">My IT</a>►<a class="article-category-link" href="/categories/My-IT/C/">C</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      【C】算数，关系和逻辑运算符
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p><strong>一、算数运算符</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int a = 10, b = 3;</span><br><span class="line"></span><br><span class="line">    // 加法</span><br><span class="line">    int sum = a + b;        // 13</span><br><span class="line">    // 减法</span><br><span class="line">    int difference = a - b; // 7</span><br><span class="line">    // 乘法</span><br><span class="line">    int product = a * b;    // 30</span><br><span class="line">    // 除法</span><br><span class="line">    int quotient = a / b;   // 3（a,b均为整形时，结果为整形，有一为浮点时结果为浮点）</span><br><span class="line"></span><br><span class="line">    // 取模（求余数）</span><br><span class="line">    int remainder = a % b;  // 1</span><br><span class="line"></span><br><span class="line">    printf(&quot;加法: %d + %d = %d\n&quot;, a, b, sum);</span><br><span class="line">    printf(&quot;减法: %d - %d = %d\n&quot;, a, b, difference);</span><br><span class="line">    printf(&quot;乘法: %d * %d = %d\n&quot;, a, b, product);</span><br><span class="line">    printf(&quot;除法: %d / %d = %d\n&quot;, a, b, quotient);</span><br><span class="line">    printf(&quot;取模: %d %% %d = %d\n&quot;, a, b, remainder);</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="自增和自减运算符"><a href="#自增和自减运算符" class="headerlink" title="自增和自减运算符"></a>自增和自减运算符</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int x = 5;</span><br><span class="line"></span><br><span class="line">    // 前缀自增：先增加，后使用</span><br><span class="line">    int y = ++x;  // x变为6，y也被赋值为6</span><br><span class="line"></span><br><span class="line">    // 后缀自增：先使用，后增加</span><br><span class="line">    int z = x++;  // z被赋值为6，然后x变为7</span><br><span class="line"></span><br><span class="line">    printf(&quot;x = %d, y = %d, z = %d\n&quot;, x, y, z);</span><br><span class="line"></span><br><span class="line">    // 类似地，自减运算符</span><br><span class="line">    int a = 8;</span><br><span class="line">    int b = --a;  // a变为7，b也被赋值为7</span><br><span class="line">    int c = a--;  // c被赋值为7，然后a变为6</span><br><span class="line"></span><br><span class="line">    printf(&quot;a = %d, b = %d, c = %d\n&quot;, a, b, c);</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>需要注意的是，同为自增（自减理同）运算符，前缀++可作为等式左值而后缀不可，因为其在CPU的实现不同，所返回的值不同</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int i = 5;</span><br><span class="line"></span><br><span class="line">    // 前缀++的工作原理</span><br><span class="line">    // ++i 相当于：i = i + 1; 然后返回 i</span><br><span class="line">    // 所以它返回的是变量i本身（左值）</span><br><span class="line"></span><br><span class="line">    // 后缀++的工作原理</span><br><span class="line">    // i++ 相当于：</span><br><span class="line">    // int temp = i;</span><br><span class="line">    // i = i + 1;</span><br><span class="line">    // return temp;</span><br><span class="line">    // 所以它返回的是临时值（右值）</span><br><span class="line"></span><br><span class="line">    printf(&quot;演示两者的区别:\n&quot;);</span><br><span class="line"></span><br><span class="line">    int a = 5, b = 5;</span><br><span class="line"></span><br><span class="line">    printf(&quot;初始: a = %d, b = %d\n&quot;, a, b);</span><br><span class="line"></span><br><span class="line">    // 前缀++：先递增，再使用</span><br><span class="line">    int result1 = ++a;  // a先变成6，然后result1得到6</span><br><span class="line">    printf(&quot;++a: a = %d, result1 = %d\n&quot;, a, result1);</span><br><span class="line"></span><br><span class="line">    // 后缀++：先使用，再递增</span><br><span class="line">    int result2 = b++;  // result2先得到5，然后b变成6</span><br><span class="line">    printf(&quot;b++: b = %d, result2 = %d\n&quot;, b, result2);</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>值得一提的是，C++中与C对于自增（减）运算符有不同的机制</p>
+<p>在c++中，后缀运算的变量不可以作为左值</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/28e0bd9f3d3c4ba28af079d0dbad1738.png" alt="在这里插入图片描述"></p>
+<p>而前缀是可以的，会将右值赋值给变量</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/235605a54a3744119ccb018af38ec0a7.png" alt="在这里插入图片描述"></p>
+<p>然而在c中，无论前缀后缀均无法作为复制对象，</p>
+<p>、</p>
+<p><img src="https://i-blog.csdnimg.cn/direct/4b35babcaf6d44fcb4693edeed1e7576.png" alt="在这里插入图片描述"></p>
+<p><img src="https://i-blog.csdnimg.cn/direct/95542238523b488dac89b35eb71cb9d3.png" alt="在这里插入图片描述"></p>
+<p><strong>二、关系运算符</strong></p>
+<p><strong>关系运算符用于比较两个值的大小关系，返回结果为1（真）或0（假）</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int num1 = 15, num2 = 20;</span><br><span class="line"></span><br><span class="line">    // 等于</span><br><span class="line">    printf(&quot;%d == %d : %d\n&quot;, num1, num2, num1 == num2);  // 0</span><br><span class="line"></span><br><span class="line">    // 不等于</span><br><span class="line">    printf(&quot;%d != %d : %d\n&quot;, num1, num2, num1 != num2);  // 1</span><br><span class="line"></span><br><span class="line">    // 大于</span><br><span class="line">    printf(&quot;%d &gt; %d : %d\n&quot;, num1, num2, num1 &gt; num2);    // 0</span><br><span class="line"></span><br><span class="line">    // 小于</span><br><span class="line">    printf(&quot;%d &lt; %d : %d\n&quot;, num1, num2, num1 &lt; num2);    // 1</span><br><span class="line"></span><br><span class="line">    // 大于等于</span><br><span class="line">    printf(&quot;%d &gt;= %d : %d\n&quot;, num1, num2, num1 &gt;= num2);  // 0</span><br><span class="line"></span><br><span class="line">    // 小于等于</span><br><span class="line">    printf(&quot;%d &lt;= %d : %d\n&quot;, num1, num2, num1 &lt;= num2);  // 1</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>三、逻辑运算符</p>
+<p><strong>仅有非！与&amp;&amp;或||三个</strong></p>
+<p><strong>非：反转真值    与：一真则真   或：一假则假</strong></p>
+<p><strong>逻辑运算具有短路求值特性，一遇到真则终止，不进行后续条件判断，且与的优先级高于或，运算时优先与或结合条件</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main() &#123;</span><br><span class="line">    int a = 0, b = 3, c = 2;</span><br><span class="line"></span><br><span class="line">    // 包含所有运算的表达式：!a + b &gt; c &amp;&amp; b || c</span><br><span class="line">    int result = !a + b &gt; c &amp;&amp; b || c;</span><br><span class="line"></span><br><span class="line">    printf(&quot;表达式: !a + b &gt; c &amp;&amp; b || c\n&quot;);</span><br><span class="line">    printf(&quot;初始值: a = %d, b = %d, c = %d\n\n&quot;, a, b, c);</span><br><span class="line"></span><br><span class="line">    printf(&quot;计算步骤:\n&quot;);</span><br><span class="line">    printf(&quot;1. !a    -&gt; !%d = %d        (逻辑非)\n&quot;, a, !a);</span><br><span class="line">    printf(&quot;2. %d + %d -&gt; %d            (算术加法)\n&quot;, !a, b, !a + b);</span><br><span class="line">    printf(&quot;3. %d &gt; %d -&gt; %d            (关系大于)\n&quot;, !a + b, c, !a + b &gt; c);</span><br><span class="line">    printf(&quot;4. %d &amp;&amp; %d -&gt; %d           (逻辑与)\n&quot;, !a + b &gt; c, b, !a + b &gt; c &amp;&amp; b);</span><br><span class="line">    printf(&quot;5. %d || %d -&gt; %d           (逻辑或)\n&quot;, !a + b &gt; c &amp;&amp; b, c, result);</span><br><span class="line"></span><br><span class="line">    printf(&quot;\n最终结果: %d\n&quot;, result);</span><br><span class="line"></span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>四、三元运算符</p>
+<p>除上述所叙运算符，C语言还有一种便利的条件运算，可以根据条件直接取不同变量值</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">条件 ? 表达式1 : 表达式2</span><br></pre></td></tr></table></figure>
+<p>若条件成立，则取表达式1的值，反之则取表达式2的</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">#include &lt;stdio.h&gt;</span><br><span class="line"></span><br><span class="line">int main()&#123;</span><br><span class="line">    // 判断奇偶</span><br><span class="line">    int num = 15;</span><br><span class="line">    char* result = (num % 2 == 0) ? &quot;偶数&quot; : &quot;奇数&quot;;</span><br><span class="line">    printf(&quot;%d 是 %s\n&quot;, num, result);  // 输出: 15 是 奇数</span><br><span class="line">    return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>三元运算符在简易场景可以替代if-else,方便简介，但过度使用会增加可读性成本</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://cpw240.github.io/2025/11/27/My%20IT/C/%E3%80%90C%20%E7%AE%97%E6%95%B0%E3%80%91%E5%85%B3%E7%B3%BB%E5%92%8C%E9%80%BB%E8%BE%91%E8%BF%90%E7%AE%97%E7%AC%A6/" data-id="cuidbda47FVWneEjN4GaRDNqM" data-title="【C】算数，关系和逻辑运算符" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/C/" rel="tag">C</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2025/11/29/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%EF%BC%9A%E8%AF%AD%E5%8F%A5%E2%80%94%E2%80%94%E9%80%89%E6%8B%A9%E7%BB%93%E6%9E%84%E4%B8%8E%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          C语言：语句——选择结构与循环结构
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2025/11/27/My%20IT/C/C%20%E8%AF%AD%E8%A8%80%E6%A0%87%E5%87%86%20IO/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">C 语言标准IO</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/">My IT</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/C/">C</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/cpp/">C++</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/default/">default</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/My-IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/">嵌入式</a></li></ul></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/C/" rel="tag">C</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/cpp/" rel="tag">C++</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux/" rel="tag">Linux</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/default/" rel="tag">default</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/" rel="tag">个人网站</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2027/01/">一月 2027</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">五月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/01/">一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">十二月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">十月 2025</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/build-my-net-based-on-github-hexo/">build my net based on github &amp; hexo</a>
+          </li>
+        
+          <li>
+            <a href="/2027/01/01/My%20IT/default/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/01/My%20IT/%E5%B5%8C%E5%85%A5%E5%BC%8F/%E6%8E%A8%E5%AF%BC%20STM32%20%E4%B8%BB%E9%A2%91(168MHz)/">推导 STM32 主频(168MHz)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/08/06/My%20IT/C++/C++%20STL%20%E5%85%B3%E8%81%94%E5%AE%B9%E5%99%A8%EF%BC%9Amap%20%20set%20%20multi%20%20unordered/">C++ STL 关联容器：map / set / multi / unordered</a>
+          </li>
+        
+          <li>
+            <a href="/2026/07/17/My%20IT/Linux/Linux%20%E6%96%87%E6%9C%AC%E7%BC%96%E8%BE%91%E5%99%A8%20Vim/">Linux 文本编辑器 Vim</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2027 CPW240<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">首页</a>
+  
+    <a href="/archives" class="mobile-nav-link">归档</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
